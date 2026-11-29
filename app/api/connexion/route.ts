@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import bcrypt from 'bcryptjs'
+import crypto from 'crypto'
+import { Resend } from 'resend'
 import { setUserSession } from '@/lib/session'
+import { emailConfirmation, EXPEDITEUR, REPONDRE_A } from '@/lib/emails'
+
+const resend = new Resend(process.env.RESEND_API_KEY)
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -32,7 +37,24 @@ export async function POST(req: Request) {
     }
 
     if (!user.email_valide) {
-      return NextResponse.json({ error: 'Veuillez confirmer votre email avant de vous connecter' }, { status: 403 })
+      // Le mot de passe est bon : on renvoie tout de suite le lien de confirmation
+      let token: string = user.token_validation
+      if (!token) {
+        token = crypto.randomBytes(32).toString('hex')
+        await supabase.from('directloca_users').update({ token_validation: token }).eq('id', user.id)
+      }
+      try {
+        const { subject, html } = emailConfirmation(`https://www.loca-direct.fr/valider-email/${token}`)
+        await resend.emails.send({ from: EXPEDITEUR, replyTo: REPONDRE_A, to: user.email, subject, html })
+      } catch (e) {
+        console.error('Erreur renvoi confirmation:', e)
+      }
+      return NextResponse.json(
+        {
+          error: `Votre adresse n’est pas encore confirmée. Nous venons de vous renvoyer le lien de confirmation à ${user.email}. Ouvrez-le, puis reconnectez-vous. Pensez à regarder dans les courriers indésirables.`,
+        },
+        { status: 403 }
+      )
     }
 
     if (user.statut === 'banni') {

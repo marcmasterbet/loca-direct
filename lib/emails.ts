@@ -22,6 +22,18 @@ export function gabarit(contenu: string) {
 type Profil = { est_hebergeur?: boolean; est_prestataire?: boolean }
 
 /** E-mail de bienvenue, envoyé une fois l'adresse confirmée : la marche à suivre selon le profil */
+/** E-mail de confirmation d'adresse (inscription, ou renvoi à la connexion) */
+export function emailConfirmation(url: string): { subject: string; html: string } {
+  return {
+    subject: 'Confirmez votre compte LocaDirect',
+    html: gabarit(`
+          <p style="margin:0 0 12px;font-size:22px;font-weight:700;">Plus qu’une étape</p>
+          <p style="margin:0 0 16px;">Confirmez votre adresse e-mail pour activer votre compte LocaDirect.</p>
+          ${bouton(url, 'Confirmer mon adresse e-mail')}
+          <p style="margin:16px 0 0;font-size:13px;color:#6B6A80;word-break:break-all;">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur&nbsp;: ${url}</p>`),
+  }
+}
+
 export function emailBienvenue(u: Profil): { subject: string; html: string } {
   const etapesLogement = `
     <p style="margin:20px 0 8px;font-weight:700;">Publier votre logement, en 3 étapes</p>
