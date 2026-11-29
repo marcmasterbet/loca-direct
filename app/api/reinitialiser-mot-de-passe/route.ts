@@ -26,7 +26,7 @@ export async function POST(req: Request) {
       .single()
 
     if (!user) {
-      return NextResponse.json({ error: 'Lien invalide ou déjà utilisé' }, { status: 400 })
+      return NextResponse.json({ error: 'Ce lien n’est plus valable : il a déjà servi, ou une demande plus récente l’a remplacé. Utilisez le lien du dernier e-mail reçu, ou refaites une demande.' }, { status: 400 })
     }
 
     if (!user.token_reset_expire || new Date(user.token_reset_expire) < new Date()) {
@@ -39,6 +39,8 @@ export async function POST(req: Request) {
       .from('directloca_users')
       .update({
         mot_de_passe: hashedPassword,
+        // Le lien a été ouvert depuis la boîte mail : l'adresse est donc confirmée
+        email_valide: true,
         token_reset_password: null,
         token_reset_expire: null,
       })
