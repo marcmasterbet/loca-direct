@@ -11,11 +11,11 @@ import CarteLogements, { type PointLogement } from '@/components/home/CarteLogem
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Location vacances en direct propriétaire | LocaDirect' },
+  title: { absolute: 'Location vacances en direct, sans commission | LocaDirect' },
   description:
     'LocaDirect (loca-direct.fr) : location de vacances en direct avec le propriétaire, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.',
   alternates: { canonical: 'https://www.loca-direct.fr' },
-  openGraph: { title: 'Location vacances en direct propriétaire | LocaDirect', description: 'Location de vacances en direct avec le propriétaire, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.', url: 'https://www.loca-direct.fr' },
+  openGraph: { title: 'Location vacances en direct, sans commission | LocaDirect', description: 'Location de vacances en direct avec le propriétaire, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.', url: 'https://www.loca-direct.fr' },
 }
 
 const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
