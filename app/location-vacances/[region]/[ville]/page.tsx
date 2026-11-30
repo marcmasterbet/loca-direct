@@ -49,7 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const s = statistiques(d.logements)
   const titre = premierTitre(
-    `Location vacances ${d.ville} en direct propriétaire`,
+    `Location vacances ${d.ville} en direct, sans commission`,
+    `Location vacances ${d.ville} en direct`,
     `Location vacances ${d.ville} sans commission`,
     `Location vacances ${d.ville}`
   )
