@@ -525,9 +525,18 @@ function EtapePhotos({ d, maj, erreurs }: PropsEtape) {
   )
 }
 
+const PUBLIE_PRO = 'Professionnel (conciergerie, agence, entreprise)'
+
 function EtapeContact({ d, maj, erreurs }: PropsEtape) {
   return (
     <>
+      <Choix
+        label="Vous publiez cette annonce en tant que"
+        value={d.est_professionnel ? PUBLIE_PRO : 'Particulier'}
+        onChange={v => maj('est_professionnel', v === PUBLIE_PRO)}
+        options={['Particulier', PUBLIE_PRO]}
+        aide="La loi impose d’indiquer aux voyageurs si l’annonce vient d’un professionnel. Si vous louez ou gérez ce logement dans le cadre d’une activité professionnelle, choisissez « Professionnel » : un badge le signalera sur l’annonce."
+      />
       <Champ
         label="Numéro WhatsApp"
         type="tel"

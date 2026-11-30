@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CGUPage() {
   return (
-    <PageLegale titre="Conditions générales d’utilisation" maj="27 novembre 2026">
+    <PageLegale titre="Conditions générales d’utilisation" maj="30 novembre 2026">
       <p>
         Ces conditions s’appliquent à toute personne qui utilise loca-direct.fr (LocaDirect), édité par Marc Bretzner,
         entrepreneur individuel (voir les <a href="/mentions-legales">mentions légales</a>). En utilisant le site, vous
@@ -77,6 +77,21 @@ export default function CGUPage() {
         <li>publier un contenu illicite, injurieux ou discriminatoire.</li>
       </ul>
       <p>En cas de manquement, LocaDirect peut supprimer le contenu concerné et fermer le compte.</p>
+
+      <h2>Annonces publiées par des professionnels</h2>
+      <p>
+        Les annonces peuvent être publiées par des particuliers ou par des professionnels (conciergeries, agences,
+        entreprises de gestion locative…). L’annonceur qui agit dans le cadre d’une activité professionnelle doit le
+        déclarer au moment de la publication. Ses annonces portent alors une mention indiquant qu’elles sont publiées par
+        un professionnel, afin que les voyageurs sachent à qui ils s’adressent. LocaDirect peut ajouter cette mention
+        lorsqu’il constate qu’une annonce est publiée par un professionnel.
+      </p>
+      <p>
+        À compter du 1er janvier 2027, la publication d’annonces par un professionnel est réservée aux professionnels
+        inscrits à l’annuaire des prestataires. L’inscription à l’annuaire devient payante à cette date pour les nouveaux
+        professionnels&nbsp;; le prix et les conditions sont indiqués avant toute souscription. La publication reste
+        gratuite pour les particuliers.
+      </p>
 
       <h2>Démarchage entre utilisateurs</h2>
       <p>
