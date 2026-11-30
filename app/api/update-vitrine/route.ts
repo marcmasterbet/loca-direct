@@ -80,8 +80,15 @@ export async function POST(req: Request) {
         .eq('user_id', userId)
         .select()
         .single()
-    let { data: vitrine, error } = await envoyer({ ...champs, ...champsMedias(data) })
-    // Tant que les colonnes vidéo / visite 3D n'existent pas en base, on enregistre le reste
+    const medias = champsMedias(data)
+    let { data: vitrine, error } = await envoyer({ ...champs, ...medias })
+    // Si une colonne optionnelle manque encore en base, on réessaie sans elle :
+    // d'abord sans la déclaration professionnelle, puis sans vidéo / visite 3D
+    if (colonneAbsente(error) && 'est_professionnel' in medias) {
+      const { est_professionnel: _pro, ...sansPro } = medias
+      void _pro
+      ;({ data: vitrine, error } = await envoyer({ ...champs, ...sansPro }))
+    }
     if (colonneAbsente(error)) ({ data: vitrine, error } = await envoyer(champs))
 
     if (error) {
