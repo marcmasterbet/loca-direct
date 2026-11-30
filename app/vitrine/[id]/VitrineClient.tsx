@@ -10,6 +10,7 @@ import SiteHeader from '@/components/site/SiteHeader'
 import ListingCard, { type ListingCardData } from '@/components/listing/ListingCard'
 import MediasAnnonce from '@/components/listing/MediasAnnonce'
 import AutreContact from '@/components/listing/AutreContact'
+import { useConseilsAvantContact } from '@/components/listing/ConseilsAvantContact'
 
 const MiniCarte = dynamic(() => import('@/components/listing/MiniCarte'), {
   ssr: false,
@@ -122,6 +123,8 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
   ].filter(([, v]) => v) as [string, string][]
 
   const prix = euros(vitrine.prix_nuit)
+  const conseils = useConseilsAvantContact()
+  const lienWhatsapp = `/api/whatsapp?logement=${vitrine.id}`
 
   const contact = (
     <div className="flex flex-col gap-4">
@@ -136,7 +139,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
         <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${statut.classe}`}>{statut.label}</span>
       </div>
       {Number(vitrine.frais_sur_place) > 0 && (
-        <p className="text-sm text-ink-soft">
+        <p className="rounded-xl bg-brand-soft px-3.5 py-2.5 text-sm font-semibold text-brand-strong">
           +&nbsp;
           {Number(vitrine.frais_sur_place).toLocaleString('fr-FR', { minimumFractionDigits: Number(vitrine.frais_sur_place) % 1 ? 2 : 0, maximumFractionDigits: 2 })}
           &nbsp;€ {vitrine.frais_sur_place_unite === 'nuit' ? 'par nuit' : 'par personne et par nuit'}, à payer sur place
@@ -160,16 +163,23 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
       ) : (
         <div className="flex flex-col gap-2.5">
           <a
-            href={`/api/whatsapp?logement=${vitrine.id}`}
+            href={lienWhatsapp}
             target="_blank"
             rel="nofollow noreferrer"
-            onClick={() => trackEvent('clic_whatsapp_logement', { logement_id: vitrine.id, ville: vitrine.ville })}
+            onClick={e => {
+              e.preventDefault()
+              conseils.demander(() => {
+                trackEvent('clic_whatsapp_logement', { logement_id: vitrine.id, ville: vitrine.ville })
+                window.open(lienWhatsapp, '_blank', 'noreferrer')
+              })
+            }}
             className="flex min-h-[56px] items-center justify-center gap-2.5 rounded-2xl bg-[#25D366] px-5 text-lg font-bold text-white no-underline hover:bg-[#1ebe5b]"
           >
             <IconeWhatsapp />
             Écrire au propriétaire
           </a>
-          <AutreContact id={vitrine.id} ville={vitrine.ville} />
+          <AutreContact id={vitrine.id} ville={vitrine.ville} avant={conseils.demander} />
+          {conseils.fenetre}
           {siteWebUrl && (
             <a
               href={siteWebUrl}
@@ -464,10 +474,16 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
         </p>
         {peutContacter ? (
           <a
-            href={`/api/whatsapp?logement=${vitrine.id}`}
+            href={lienWhatsapp}
             target="_blank"
             rel="nofollow noreferrer"
-            onClick={() => trackEvent('clic_whatsapp_logement', { logement_id: vitrine.id, ville: vitrine.ville, endroit: 'barre_mobile' })}
+            onClick={e => {
+              e.preventDefault()
+              conseils.demander(() => {
+                trackEvent('clic_whatsapp_logement', { logement_id: vitrine.id, ville: vitrine.ville, endroit: 'barre_mobile' })
+                window.open(lienWhatsapp, '_blank', 'noreferrer')
+              })
+            }}
             className="flex min-h-[48px] items-center gap-2 rounded-2xl bg-[#25D366] px-5 text-base font-bold text-white no-underline"
           >
             <IconeWhatsapp />

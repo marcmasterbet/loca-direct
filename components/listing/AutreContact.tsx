@@ -4,7 +4,16 @@ import { useState } from 'react'
 import { trackEvent } from '@/lib/analytics'
 
 /** Pour les voyageurs sans WhatsApp : afficher le numéro, puis appeler ou envoyer un SMS */
-export default function AutreContact({ id, ville }: { id: string; ville?: string | null }) {
+export default function AutreContact({
+  id,
+  ville,
+  avant = suite => suite(),
+}: {
+  id: string
+  ville?: string | null
+  /** Étape avant l'affichage (fenêtre de conseils), qui appelle ensuite `suite` */
+  avant?: (suite: () => void) => void
+}) {
   const [telephone, setTelephone] = useState<string | null>(null)
   const [etat, setEtat] = useState<'repos' | 'chargement' | 'erreur'>('repos')
 
@@ -43,7 +52,7 @@ export default function AutreContact({ id, ville }: { id: string; ville?: string
   }
   return (
     <div className="flex flex-col gap-1">
-      <button type="button" onClick={afficher} disabled={etat === 'chargement'} className={`${bouton} w-full text-ink-soft`}>
+      <button type="button" onClick={() => avant(afficher)} disabled={etat === 'chargement'} className={`${bouton} w-full text-ink-soft`}>
         {etat === 'chargement' ? 'Affichage…' : 'Pas WhatsApp ? Afficher le numéro'}
       </button>
       {etat === 'erreur' && (
