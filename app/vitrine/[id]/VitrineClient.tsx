@@ -429,7 +429,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
                 {contact}
               </div>
               <a
-                href={`mailto:bienvenue@loca-direct.fr?subject=${encodeURIComponent(`Signalement de l'annonce ${vitrine.id}`)}`}
+                href={`mailto:contact@seokraft.fr?subject=${encodeURIComponent(`Signalement de l'annonce ${vitrine.id}`)}`}
                 className="flex min-h-[44px] items-center justify-center text-sm text-muted no-underline hover:text-ink hover:underline"
               >
                 Signaler cette annonce

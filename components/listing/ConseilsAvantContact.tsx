@@ -24,7 +24,7 @@ function marquerVus() {
 const CONSEILS: [string, string][] = [
   ['Demandez un contrat écrit', 'Dates, prix total, adresse exacte, caution et conditions d’annulation, signé par les deux parties.'],
   ['Vérifiez que le logement existe', 'Demandez l’adresse précise, un appel vidéo ou des photos récentes. Cherchez l’adresse sur une carte.'],
-  ['Payez par un moyen traçable', 'Un virement sur un compte au nom du propriétaire, et un acompte raisonnable. Jamais de mandat cash, coupons (PCS, Transcash), cryptomonnaie ni Western Union.'],
+  ['Payez par un moyen traçable', 'Un virement sur un compte au nom du propriétaire ou de la conciergerie qui publie l’annonce, et un acompte raisonnable. Jamais de mandat cash, coupons (PCS, Transcash), cryptomonnaie ni Western Union.'],
   ['Méfiez-vous des signaux d’alerte', 'Prix très bas, urgence à payer, propriétaire « à l’étranger » qui ne peut pas faire visiter, demande de vos codes bancaires.'],
   ['Renseignez-vous sur les règles du lieu', 'Taxe de séjour, frais à payer sur place, animaux, nombre de personnes : faites tout confirmer par écrit.'],
 ]
