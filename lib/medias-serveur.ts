@@ -1,8 +1,14 @@
 import { lireVideo, lireVisite3d } from './medias'
 
 /** Champs vidéo / visite 3D à enregistrer, seulement s'ils sont envoyés par le formulaire */
-export function champsMedias(data: Record<string, unknown>): Record<string, string | boolean | null> {
-  const out: Record<string, string | boolean | null> = {}
+export function champsMedias(data: Record<string, unknown>): Record<string, string | number | boolean | null> {
+  const out: Record<string, string | number | boolean | null> = {}
+  // Montant à payer sur place (taxe de séjour, frais…), par nuit ou par personne et par nuit
+  if ('frais_sur_place' in data) {
+    const n = Number(String(data.frais_sur_place ?? '').replace(',', '.'))
+    out.frais_sur_place = n > 0 && n < 1000 ? Math.round(n * 100) / 100 : null
+    out.frais_sur_place_unite = data.frais_sur_place_unite === 'nuit' ? 'nuit' : 'personne'
+  }
   // Déclaration « je publie en tant que professionnel » : l'annonceur peut l'activer,
   // seul l'administrateur peut la retirer (depuis le panneau d'administration)
   if (data.est_professionnel === true) out.est_professionnel = true
@@ -15,4 +21,26 @@ export function champsMedias(data: Record<string, unknown>): Record<string, stri
 export function colonneAbsente(error: { code?: string; message?: string } | null): boolean {
   if (!error) return false
   return error.code === '42703' || error.code === 'PGRST204' || /column .* does not exist|Could not find the .* column/i.test(error.message || '')
+}
+
+/**
+ * Enregistre en réessayant sans les colonnes optionnelles absentes de la base
+ * (migration SQL pas encore passée) : on retire la colonne nommée dans l'erreur,
+ * et en dernier recours toutes les colonnes optionnelles.
+ */
+export async function enregistrerAvecRepli<T>(
+  envoyer: (valeurs: Record<string, unknown>) => PromiseLike<{ data: T | null; error: { code?: string; message?: string } | null }>,
+  champs: Record<string, unknown>,
+  optionnels: Record<string, unknown>
+): Promise<{ data: T | null; error: { code?: string; message?: string } | null }> {
+  const restants = { ...optionnels }
+  let resultat = await envoyer({ ...champs, ...restants })
+  for (let i = 0; i < 8 && colonneAbsente(resultat.error); i++) {
+    const nom = Object.keys(restants).find(k => (resultat.error?.message || '').includes(k))
+    if (!nom) return envoyer(champs)
+    delete restants[nom]
+    if (nom === 'frais_sur_place') delete restants.frais_sur_place_unite
+    resultat = await envoyer({ ...champs, ...restants })
+  }
+  return resultat
 }

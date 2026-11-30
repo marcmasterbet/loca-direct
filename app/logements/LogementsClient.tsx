@@ -21,7 +21,7 @@ export type Logement = {
   created_at?: string | null
 }
 
-const TYPES = ['Appartement', 'Maison', 'Villa', 'Chalet', 'Studio', 'Chambre', 'Autre']
+const TYPES = ['Appartement', 'Maison', 'Gîte', 'Villa', 'Chalet', 'Mobil-home', 'Studio', 'Chambre', 'Autre']
 
 const TRIS = {
   recents: 'Les plus récents',

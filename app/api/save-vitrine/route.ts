@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
 import { bouton, gabarit } from '@/lib/emails'
-import { champsMedias, colonneAbsente } from '@/lib/medias-serveur'
+import { champsMedias, enregistrerAvecRepli } from '@/lib/medias-serveur'
 import { getSessionUserId, escapeHtml } from '@/lib/session'
 
 const supabase = createClient(
@@ -75,16 +75,7 @@ export async function POST(req: Request) {
         .insert(valeurs)
         .select()
         .single()
-    const medias = champsMedias(data)
-    let { data: vitrine, error } = await envoyer({ ...champs, ...medias })
-    // Si une colonne optionnelle manque encore en base, on réessaie sans elle :
-    // d'abord sans la déclaration professionnelle, puis sans vidéo / visite 3D
-    if (colonneAbsente(error) && 'est_professionnel' in medias) {
-      const { est_professionnel: _pro, ...sansPro } = medias
-      void _pro
-      ;({ data: vitrine, error } = await envoyer({ ...champs, ...sansPro }))
-    }
-    if (colonneAbsente(error)) ({ data: vitrine, error } = await envoyer(champs))
+    const { data: vitrine, error } = await enregistrerAvecRepli(envoyer, champs, champsMedias(data))
 
     if (error) {
       console.error('Erreur création vitrine:', error)

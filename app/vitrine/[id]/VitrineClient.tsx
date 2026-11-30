@@ -135,6 +135,13 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
         )}
         <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${statut.classe}`}>{statut.label}</span>
       </div>
+      {Number(vitrine.frais_sur_place) > 0 && (
+        <p className="text-sm text-ink-soft">
+          +&nbsp;
+          {Number(vitrine.frais_sur_place).toLocaleString('fr-FR', { minimumFractionDigits: Number(vitrine.frais_sur_place) % 1 ? 2 : 0, maximumFractionDigits: 2 })}
+          &nbsp;€ {vitrine.frais_sur_place_unite === 'nuit' ? 'par nuit' : 'par personne et par nuit'}, à payer sur place
+        </p>
+      )}
       {(euros(vitrine.prix_semaine) || euros(vitrine.prix_mois)) && (
         <div className="flex gap-4 text-sm text-ink-soft">
           {euros(vitrine.prix_semaine) && <span>{euros(vitrine.prix_semaine)} la semaine</span>}

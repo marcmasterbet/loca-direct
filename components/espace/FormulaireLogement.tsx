@@ -11,7 +11,7 @@ import { Bloc, Case, Choix, Grille, TeleversementPhotos, Zone } from './briques'
 
 import { LOGEMENT_VIDE, type DonneesLogement } from '@/lib/formulaire-logement'
 
-const TYPES_LOGEMENT = ['Appartement', 'Maison', 'Villa', 'Chalet', 'Studio', 'Chambre', 'Autre']
+const TYPES_LOGEMENT = ['Appartement', 'Maison', 'Gîte', 'Villa', 'Chalet', 'Mobil-home', 'Studio', 'Chambre', 'Autre']
 const TYPES_LOCATION = ['Courte durée', 'Longue durée', 'Les deux']
 const DUREES_MIN = ['1 nuit', '2 nuits', '1 semaine', '1 mois']
 const MAX_PHOTOS = 10
@@ -464,6 +464,29 @@ function EtapePrix({ d, maj, erreurs }: PropsEtape) {
         <Champ label="Prix par mois (€, facultatif)" type="number" inputMode="decimal" value={d.prix_mois} onChange={v => maj('prix_mois', v)} />
         <Champ label="Caution (€, facultatif)" type="number" inputMode="decimal" value={d.caution} onChange={v => maj('caution', v)} />
       </Grille>
+      <div className="flex flex-col gap-3">
+        <Grille>
+          <Champ
+            label="À payer sur place (€, facultatif)"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="0.01"
+            value={d.frais_sur_place}
+            onChange={v => maj('frais_sur_place', v)}
+          />
+          <Choix
+            label="Ce montant se compte"
+            value={d.frais_sur_place_unite === 'nuit' ? 'Par nuit' : 'Par personne et par nuit'}
+            onChange={v => maj('frais_sur_place_unite', v === 'Par nuit' ? 'nuit' : 'personne')}
+            options={['Par personne et par nuit', 'Par nuit']}
+          />
+        </Grille>
+        <p className="text-sm text-muted">
+          Taxe de séjour ou autres frais que le voyageur règle sur place, en plus du prix de la nuit. Laissez vide s’il
+          n’y a rien à payer en plus.
+        </p>
+      </div>
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1.5 text-sm font-semibold">Compris dans le prix</legend>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">

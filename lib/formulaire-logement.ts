@@ -31,6 +31,8 @@ export type DonneesLogement = {
   video_url: string
   visite_3d_url: string
   est_professionnel: boolean
+  frais_sur_place: string
+  frais_sur_place_unite: 'nuit' | 'personne'
   whatsapp: string
   site_web: string
   regles: string
@@ -73,6 +75,8 @@ export const LOGEMENT_VIDE: DonneesLogement = {
   video_url: '',
   visite_3d_url: '',
   est_professionnel: false,
+  frais_sur_place: '',
+  frais_sur_place_unite: 'personne',
   whatsapp: '',
   site_web: '',
   regles: '',
@@ -121,6 +125,8 @@ export function depuisVitrine(v: Record<string, unknown>): DonneesLogement {
     video_url: texte(v.video_url),
     visite_3d_url: texte(v.visite_3d_url),
     est_professionnel: !!v.est_professionnel,
+    frais_sur_place: v.frais_sur_place ? String(v.frais_sur_place) : '',
+    frais_sur_place_unite: v.frais_sur_place_unite === 'nuit' ? 'nuit' : 'personne',
     whatsapp: texte(v.whatsapp),
     site_web: texte(v.site_web),
     regles: texte(r.texte),
