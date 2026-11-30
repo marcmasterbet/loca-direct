@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import bcrypt from 'bcryptjs'
 import crypto from 'crypto'
 import { Resend } from 'resend'
-import { bouton, gabarit } from '@/lib/emails'
+import { bouton, gabarit, EXPEDITEUR, REPONDRE_A } from '@/lib/emails'
 import { escapeHtml } from '@/lib/session'
 
 const supabase = createClient(
@@ -72,7 +72,8 @@ export async function POST(req: Request) {
 
     try {
       await resend.emails.send({
-        from: 'LocaDirect <bienvenue@loca-direct.fr>',
+        from: EXPEDITEUR,
+        replyTo: REPONDRE_A,
         to: newUser.email,
         subject: 'Confirmez votre compte LocaDirect',
         html: gabarit(`
@@ -92,7 +93,8 @@ export async function POST(req: Request) {
         .join(' + ')
 
       await resend.emails.send({
-        from: 'LocaDirect <bienvenue@loca-direct.fr>',
+        from: EXPEDITEUR,
+        replyTo: REPONDRE_A,
         to: ADMIN_EMAIL,
         subject: `🎉 Nouvel inscrit : ${String(newUser.email).replace(/[\r\n]/g, ' ')}`,
         html: gabarit(`

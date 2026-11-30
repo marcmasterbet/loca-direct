@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
-import { bouton, gabarit } from '@/lib/emails'
+import { bouton, gabarit, EXPEDITEUR, REPONDRE_A } from '@/lib/emails'
 import { champsMedias, enregistrerAvecRepli } from '@/lib/medias-serveur'
 import { getSessionUserId, escapeHtml } from '@/lib/session'
 
@@ -84,7 +84,8 @@ export async function POST(req: Request) {
 
     try {
       await resend.emails.send({
-        from: 'LocaDirect <bienvenue@loca-direct.fr>',
+        from: EXPEDITEUR,
+        replyTo: REPONDRE_A,
         to: ADMIN_EMAIL,
         subject: `🏠 Nouvelle annonce à valider : ${String(vitrine.titre).replace(/[\r\n]/g, ' ').slice(0, 150)}`,
         html: gabarit(`

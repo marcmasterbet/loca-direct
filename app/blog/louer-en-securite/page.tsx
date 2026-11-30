@@ -229,7 +229,7 @@ export default function Article() {
         </li>
       </ol>
       <p>
-        Si vous avez trouvé l’annonce sur LocaDirect, écrivez-nous à bienvenue@loca-direct.fr avec le lien de
+        Si vous avez trouvé l’annonce sur LocaDirect, écrivez-nous à contact@seokraft.fr avec le lien de
         l’annonce : nous la retirons et vérifions le compte.
       </p>
 

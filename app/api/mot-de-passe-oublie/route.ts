@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import crypto from 'crypto'
 import { Resend } from 'resend'
-import { bouton, gabarit } from '@/lib/emails'
+import { bouton, gabarit, EXPEDITEUR, REPONDRE_A } from '@/lib/emails'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -46,7 +46,8 @@ export async function POST(req: Request) {
 
     try {
       await resend.emails.send({
-        from: 'LocaDirect <bienvenue@loca-direct.fr>',
+        from: EXPEDITEUR,
+        replyTo: REPONDRE_A,
         to: user.email,
         subject: 'Réinitialisez votre mot de passe LocaDirect',
         html: gabarit(`
