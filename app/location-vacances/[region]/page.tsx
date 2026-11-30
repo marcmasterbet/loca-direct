@@ -42,14 +42,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const s = statistiques(await logementsDeLaRegion(nom))
   const titre = premierTitre(
-    `Location vacances ${nom} entre particuliers`,
+    `Location vacances ${nom} en direct propriétaire`,
     `Location vacances ${nom} sans commission`,
     `Location vacances ${nom}`
   )
   const description =
     s.total > 0
       ? `${s.total} location${s.total > 1 ? 's' : ''} de vacances en ${nom}, louée${s.total > 1 ? 's' : ''} par les propriétaires${s.prixMin ? `, dès ${s.prixMin} € la nuit` : ''}${s.chiens ? `, dont ${s.chiens} avec chien accepté` : ''}. Contact direct sur WhatsApp, sans commission.`
-      : `Locations de vacances en ${nom} entre particuliers, sans commission. Contact direct avec le propriétaire sur WhatsApp.`
+      : `Locations de vacances en ${nom} en direct, sans commission. Contact direct avec le propriétaire sur WhatsApp.`
 
   return {
     title: { absolute: titre },

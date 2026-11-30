@@ -11,11 +11,11 @@ import CarteLogements, { type PointLogement } from '@/components/home/CarteLogem
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Location vacances en direct entre particuliers | LocaDirect' },
+  title: { absolute: 'Location vacances en direct avec le propriétaire | LocaDirect' },
   description:
-    'LocaDirect (loca-direct.fr) : location de vacances en direct entre particuliers, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.',
+    'LocaDirect (loca-direct.fr) : location de vacances en direct avec le propriétaire, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.',
   alternates: { canonical: 'https://www.loca-direct.fr' },
-  openGraph: { title: 'Location vacances en direct entre particuliers | LocaDirect', description: 'Location de vacances en direct entre particuliers, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.', url: 'https://www.loca-direct.fr' },
+  openGraph: { title: 'Location vacances en direct avec le propriétaire | LocaDirect', description: 'Location de vacances en direct avec le propriétaire, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.', url: 'https://www.loca-direct.fr' },
 }
 
 const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
@@ -72,7 +72,7 @@ export default async function Accueil() {
             Trouvez votre location. Écrivez au propriétaire.
           </h1>
           <p className="max-w-[520px] text-lg leading-relaxed text-ink-soft">
-            Des maisons et appartements de vacances en France, en location directe par des particuliers.
+            Des maisons et appartements de vacances en France, en location directe auprès de leurs propriétaires.
           </p>
           <form
             action="/logements"

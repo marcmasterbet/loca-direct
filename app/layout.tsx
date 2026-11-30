@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.loca-direct.fr"),
   title: {
-    default: "Location vacances entre particuliers sans commission",
+    default: "Location vacances en direct sans commission",
     template: "%s | LocaDirect",
   },
   description:
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "LocaDirect",
-    title: "Location vacances en direct entre particuliers | LocaDirect",
-    description: "Location de vacances en direct entre particuliers, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.",
+    title: "Location vacances en direct avec le propriétaire | LocaDirect",
+    description: "Location de vacances en direct avec le propriétaire, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.",
     url: "https://www.loca-direct.fr",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Location vacances entre particuliers sans commission",
+    title: "Location vacances en direct sans commission",
     description:
       "Maisons, appartements et gîtes en France, loués par leurs propriétaires. Chien accepté. Écrivez directement sur WhatsApp, sans commission ni frais.",
   },
@@ -59,7 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
                 name: 'LocaDirect',
-                alternateName: ['Loca Direct', 'loca-direct.fr', 'Location Direct', 'Location en direct entre particuliers'],
+                alternateName: ['Loca Direct', 'loca-direct.fr', 'Location Direct', 'Location en direct entre particuliers', 'Location en direct avec le propriétaire'],
                 url: 'https://www.loca-direct.fr/',
               },
               {

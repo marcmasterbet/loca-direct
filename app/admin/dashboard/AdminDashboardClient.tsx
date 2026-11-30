@@ -17,6 +17,7 @@ type Proprio = { directloca_users?: { email: string } | null }
 
 type Vitrine = Proprio & {
   id: string
+  est_professionnel?: boolean | null
   titre: string | null
   ville: string | null
   pays?: string | null
@@ -502,7 +503,12 @@ function CarteLogement({ v }: { v: Vitrine }) {
     <li className={`${carte} flex flex-col gap-4 p-4 sm:p-5`}>
       <Vignettes photos={v.photos || []} alt={titre} />
       <div className="flex flex-col gap-2">
-        <Statut statut={v.statut} />
+        <div className="flex flex-wrap items-center gap-2">
+          <Statut statut={v.statut} />
+          {v.est_professionnel && (
+            <span className="inline-flex rounded-[8px] bg-ink px-2.5 py-1 text-sm font-semibold text-white">Professionnel</span>
+          )}
+        </div>
         <h2 className="text-[20px] font-bold leading-snug">
           {enLigne ? (
             <Link href={`/vitrine/${v.id}`} target="_blank" className="text-ink underline-offset-4 hover:underline">
@@ -534,6 +540,8 @@ function CarteLogement({ v }: { v: Vitrine }) {
           <strong className="font-semibold">Motif envoyé&nbsp;:</strong> {v.motif_refus}
         </p>
       )}
+
+      <BadgePro id={v.id} actif={!!v.est_professionnel} />
 
       {edition ? (
         <Edition
@@ -571,6 +579,50 @@ function CarteLogement({ v }: { v: Vitrine }) {
         />
       )}
     </li>
+  )
+}
+
+/** Case « Annonce publiée par un professionnel » : affiche le badge sur l'annonce */
+function BadgePro({ id, actif }: { id: string; actif: boolean }) {
+  const router = useRouter()
+  const [coche, setCoche] = useState(actif)
+  const [erreur, setErreur] = useState('')
+  const [envoi, setEnvoi] = useState(false)
+
+  const basculer = async (valeur: boolean) => {
+    setCoche(valeur)
+    setErreur('')
+    setEnvoi(true)
+    try {
+      const res = await fetch('/api/admin-update-vitrine', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, est_professionnel: valeur }),
+      })
+      if (!res.ok) throw new Error()
+      router.refresh()
+    } catch {
+      setCoche(!valeur)
+      setErreur('Le badge n’a pas été enregistré. Vérifiez que la colonne est_professionnel existe dans Supabase, puis réessayez.')
+    } finally {
+      setEnvoi(false)
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-1">
+      <label className="flex min-h-[44px] cursor-pointer items-center gap-3 self-start text-base font-semibold">
+        <input
+          type="checkbox"
+          checked={coche}
+          disabled={envoi}
+          onChange={e => basculer(e.target.checked)}
+          className="h-5 w-5 accent-brand"
+        />
+        Annonce publiée par un professionnel (conciergerie, agence, entreprise)
+      </label>
+      {erreur && <p className="text-sm text-[#B42318]">{erreur}</p>}
+    </div>
   )
 }
 

@@ -208,6 +208,11 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
 
         {/* Titre */}
         <div className="flex flex-col gap-3">
+          {vitrine.est_professionnel && (
+            <span className="inline-flex self-start rounded-full bg-surface px-3 py-1 text-sm font-semibold text-ink-soft">
+              Annonce publiée par un professionnel
+            </span>
+          )}
           <h1 className="text-balance text-[30px] font-bold leading-[1.1] tracking-[-0.04em] sm:text-[42px]">{titre}</h1>
           <div className="flex flex-wrap items-center gap-2 text-base text-ink-soft">
             <span>

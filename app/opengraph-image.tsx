@@ -7,7 +7,7 @@ import { projeteur, traceFrance } from '@/lib/france-contour'
 // Image affichée quand on partage loca-direct.fr (Facebook, WhatsApp, LinkedIn…) :
 // la carte de France avec les vrais logements, mise à jour toutes les heures.
 
-export const alt = 'LocaDirect : la carte des locations de vacances entre particuliers en France'
+export const alt = 'LocaDirect : la carte des locations de vacances en direct en France'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 export const revalidate = 3600
@@ -45,7 +45,7 @@ export default async function Image() {
             <div style={{ fontSize: 36, fontWeight: 700, color: '#17162a' }}>locadirect</div>
           </div>
           <div style={{ fontSize: 58, fontWeight: 700, color: '#17162a', lineHeight: 1.05, letterSpacing: -2 }}>
-            Location de vacances en direct entre particuliers
+            Location de vacances en direct avec le propriétaire
           </div>
           <div style={{ display: 'flex', gap: 12 }}>
             <div style={{ display: 'flex', background: '#dff7ec', color: '#0b6b4f', fontSize: 26, fontWeight: 700, padding: '10px 18px', borderRadius: 14 }}>

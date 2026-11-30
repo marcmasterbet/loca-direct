@@ -8,7 +8,7 @@ import SiteHeader from '@/components/site/SiteHeader'
 import FilAriane from '@/components/pages/FilAriane'
 import { slugifier } from '@/lib/france'
 
-const TITRE = 'Le guide des vacances en France entre particuliers'
+const TITRE = 'Le guide des vacances en France en direct'
 const DESCRIPTION =
   'Conseils pour louer sans commission, partir avec son chien, éviter les arnaques, et guides des régions : tout pour préparer des vacances réussies en France.'
 

@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 // Permet d'installer LocaDirect sur l'écran d'accueil d'un téléphone, comme une appli.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'LocaDirect — locations de vacances entre particuliers',
+    name: 'LocaDirect — locations de vacances en direct',
     short_name: 'LocaDirect',
     description: 'Locations de vacances en direct avec le propriétaire, sans commission.',
     start_url: '/',

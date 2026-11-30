@@ -3,7 +3,7 @@ import PageLegale from '@/components/legal/PageLegale'
 
 export const metadata: Metadata = {
   title: 'Mentions légales',
-  description: 'Éditeur, hébergeur et contact du site LocaDirect, la location de vacances entre particuliers sans commission.',
+  description: 'Éditeur, hébergeur et contact du site LocaDirect, la location de vacances en direct, sans commission.',
   alternates: { canonical: '/mentions-legales' },
 }
 
@@ -36,7 +36,7 @@ export default function MentionsLegalesPage() {
 
       <h2>Ce que fait LocaDirect</h2>
       <p>
-        LocaDirect présente des logements de vacances proposés par des particuliers et un annuaire de prestataires
+        LocaDirect présente des logements de vacances proposés par leurs propriétaires ou leurs gestionnaires, et un annuaire de prestataires
         (conciergerie, ménage, photo…). Les voyageurs contactent directement le propriétaire ou le prestataire.
         LocaDirect ne prend aucune commission et n’intervient ni dans la réservation, ni dans le paiement.
       </p>
