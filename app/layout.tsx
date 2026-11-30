@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     siteName: "LocaDirect",
-    title: "Location vacances en direct avec le propriétaire | LocaDirect",
+    title: "Location vacances en direct propriétaire | LocaDirect",
     description: "Location de vacances en direct avec le propriétaire, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.",
     url: "https://www.loca-direct.fr",
   },
