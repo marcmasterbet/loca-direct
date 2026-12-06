@@ -145,6 +145,9 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
           &nbsp;€ {vitrine.frais_sur_place_unite === 'nuit' ? 'par nuit' : 'par personne et par nuit'}, à payer sur place
         </p>
       )}
+      {vitrine.taxe_sejour && !(Number(vitrine.frais_sur_place) > 0) && (
+        <p className="text-sm text-ink-soft">+ taxe de séjour en supplément, selon le nombre d’adultes</p>
+      )}
       {(euros(vitrine.prix_semaine) || euros(vitrine.prix_mois)) && (
         <div className="flex gap-4 text-sm text-ink-soft">
           {euros(vitrine.prix_semaine) && <span>{euros(vitrine.prix_semaine)} la semaine</span>}
