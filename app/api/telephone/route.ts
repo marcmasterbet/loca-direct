@@ -13,11 +13,12 @@ export async function GET(request: NextRequest) {
   if (logement) {
     const { data } = await supabase
       .from('vitrines')
-      .select('whatsapp')
+      .select('*')
       .eq('id', logement)
       .in('statut', ['active', 'bientot_dispo'])
       .single()
-    const numero = typeof data?.whatsapp === 'string' ? data.whatsapp.trim() : ''
+    // Le propriétaire peut demander que son numéro ne soit jamais affiché
+    const numero = !data?.masquer_telephone && typeof data?.whatsapp === 'string' ? data.whatsapp.trim() : ''
     return NextResponse.json({ telephone: numero || null }, { status: numero ? 200 : 404, headers: entetes })
   }
   const id = request.nextUrl.searchParams.get('prestataire')

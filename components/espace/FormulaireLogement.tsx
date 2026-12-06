@@ -571,6 +571,11 @@ function EtapeContact({ d, maj, erreurs }: PropsEtape) {
         placeholder="06 12 34 56 78"
         aide="Les voyageurs vous écrivent avec le bouton WhatsApp de l’annonce. Ceux qui n’ont pas WhatsApp peuvent afficher ce numéro pour vous appeler ou vous envoyer un SMS. Il n’est jamais écrit dans la page."
       />
+      <Case
+        label="Ne jamais afficher mon numéro : premier contact uniquement par message WhatsApp"
+        checked={d.masquer_telephone}
+        onChange={v => maj('masquer_telephone', v)}
+      />
       <Champ label="Site internet (facultatif)" type="url" inputMode="url" value={d.site_web} onChange={v => maj('site_web', v)} placeholder="https://" />
       <Grille>
         <Champ label="Arrivée à partir de" value={d.heure_arrivee} onChange={v => maj('heure_arrivee', v)} placeholder="16 h" />

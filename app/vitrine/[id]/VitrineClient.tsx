@@ -178,7 +178,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
             <IconeWhatsapp />
             Écrire au propriétaire
           </a>
-          <AutreContact id={vitrine.id} ville={vitrine.ville} avant={conseils.demander} />
+          {!vitrine.masquer_telephone && <AutreContact id={vitrine.id} ville={vitrine.ville} avant={conseils.demander} />}
           {conseils.fenetre}
           {siteWebUrl && (
             <a

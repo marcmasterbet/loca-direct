@@ -18,6 +18,7 @@ type Proprio = { directloca_users?: { email: string } | null }
 type Vitrine = Proprio & {
   id: string
   est_professionnel?: boolean | null
+  masquer_telephone?: boolean | null
   titre: string | null
   ville: string | null
   pays?: string | null
@@ -542,6 +543,12 @@ function CarteLogement({ v }: { v: Vitrine }) {
       )}
 
       <BadgePro id={v.id} actif={!!v.est_professionnel} />
+      <BadgePro
+        id={v.id}
+        actif={!!v.masquer_telephone}
+        champ="masquer_telephone"
+        label="Ne jamais afficher le numéro (contact uniquement par message WhatsApp)"
+      />
 
       {edition ? (
         <Edition
@@ -583,7 +590,17 @@ function CarteLogement({ v }: { v: Vitrine }) {
 }
 
 /** Case « Annonce publiée par un professionnel » : affiche le badge sur l'annonce */
-function BadgePro({ id, actif }: { id: string; actif: boolean }) {
+function BadgePro({
+  id,
+  actif,
+  champ = 'est_professionnel',
+  label = 'Annonce publiée par un professionnel (conciergerie, agence, entreprise)',
+}: {
+  id: string
+  actif: boolean
+  champ?: 'est_professionnel' | 'masquer_telephone'
+  label?: string
+}) {
   const router = useRouter()
   const [coche, setCoche] = useState(actif)
   const [erreur, setErreur] = useState('')
@@ -597,13 +614,13 @@ function BadgePro({ id, actif }: { id: string; actif: boolean }) {
       const res = await fetch('/api/admin-update-vitrine', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, est_professionnel: valeur }),
+        body: JSON.stringify({ id, [champ]: valeur }),
       })
       if (!res.ok) throw new Error()
       router.refresh()
     } catch {
       setCoche(!valeur)
-      setErreur('Le badge n’a pas été enregistré. Vérifiez que la colonne est_professionnel existe dans Supabase, puis réessayez.')
+      setErreur(`Le réglage n’a pas été enregistré. Vérifiez que la colonne ${champ} existe dans Supabase, puis réessayez.`)
     } finally {
       setEnvoi(false)
     }
@@ -619,7 +636,7 @@ function BadgePro({ id, actif }: { id: string; actif: boolean }) {
           onChange={e => basculer(e.target.checked)}
           className="h-5 w-5 accent-brand"
         />
-        Annonce publiée par un professionnel (conciergerie, agence, entreprise)
+        {label}
       </label>
       {erreur && <p className="text-sm text-[#B42318]">{erreur}</p>}
     </div>

@@ -12,6 +12,8 @@ export function champsMedias(data: Record<string, unknown>): Record<string, stri
   // Déclaration « je publie en tant que professionnel » : l'annonceur peut l'activer,
   // seul l'administrateur peut la retirer (depuis le panneau d'administration)
   if (data.est_professionnel === true) out.est_professionnel = true
+  // Numéro jamais affiché : contact uniquement par message WhatsApp
+  if (typeof data.masquer_telephone === 'boolean') out.masquer_telephone = data.masquer_telephone
   if ('video_url' in data) out.video_url = lireVideo(String(data.video_url || '')) ? String(data.video_url).trim() : null
   if ('visite_3d_url' in data) out.visite_3d_url = lireVisite3d(String(data.visite_3d_url || '')) ? String(data.visite_3d_url).trim() : null
   return out

@@ -50,6 +50,7 @@ export async function POST(req: Request) {
   if (data.capacite !== undefined) update.capacite = parseInt(data.capacite) || null
   if (data.equipements !== undefined) update.equipements = data.equipements
   if (typeof data.est_professionnel === 'boolean') update.est_professionnel = data.est_professionnel
+  if (typeof data.masquer_telephone === 'boolean') update.masquer_telephone = data.masquer_telephone
   update.updated_at = new Date().toISOString()
 
   const { error } = await supabase
