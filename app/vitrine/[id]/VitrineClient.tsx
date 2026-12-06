@@ -115,7 +115,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
     ['Caution', euros(vitrine.caution)],
     ['Ménage', vitrine.menage_inclus ? 'Inclus' : null],
     ['Charges', vitrine.charges_incluses ? 'Incluses' : null],
-    ['Taxe de séjour', vitrine.taxe_sejour ? 'Incluse' : null],
+    ['Taxe de séjour', vitrine.taxe_sejour ? 'En supplément, selon le nombre d’adultes' : null],
     ['Animaux', texte(regles.animaux)],
     ['Enfants', texte(regles.enfants)],
     ['Fumeurs', texte(regles.fumeurs)],
