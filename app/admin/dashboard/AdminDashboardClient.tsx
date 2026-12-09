@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -178,6 +178,7 @@ export default function AdminDashboardClient({
 
       <main id="contenu" className="mx-auto flex max-w-[1120px] flex-col gap-6 px-5 py-8 sm:px-8">
         <h1 className="text-[28px] font-bold tracking-[-0.03em]">Tableau de bord</h1>
+        <AbonnesBonsPlans />
 
         <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           {chiffres.map(c => (
@@ -765,5 +766,30 @@ function CartePrestataire({ p }: { p: Prestataire }) {
         />
       )}
     </li>
+  )
+}
+
+function AbonnesBonsPlans() {
+  const [infos, setInfos] = useState<{ abonnes: number; enAttente: number } | null>(null)
+  const [erreur, setErreur] = useState(false)
+  useEffect(() => {
+    fetch('/api/admin-newsletter')
+      .then(r => (r.ok ? r.json() : Promise.reject()))
+      .then(setInfos)
+      .catch(() => setErreur(true))
+  }, [])
+  return (
+    <section aria-label="Bons plans" className="flex flex-wrap items-center justify-between gap-3 rounded-[18px] bg-white p-4 shadow-[0_0_0_1px_#e4e3ee]">
+      <p className="text-base text-ink-soft">
+        {erreur
+          ? 'Abonnés aux bons plans : la table newsletter n’est pas prête dans Supabase.'
+          : infos
+            ? <><strong className="text-ink tabular-nums">{infos.abonnes.toLocaleString('fr-FR')}</strong> abonnés aux bons plans{infos.enAttente ? ` · ${infos.enAttente} en attente de confirmation` : ''}</>
+            : 'Abonnés aux bons plans…'}
+      </p>
+      <a href="/api/admin-newsletter?format=csv" className="flex min-h-[44px] items-center rounded-[12px] px-3 font-semibold text-brand-strong hover:bg-brand-soft">
+        Télécharger la liste
+      </a>
+    </section>
   )
 }

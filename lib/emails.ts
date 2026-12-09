@@ -122,3 +122,15 @@ export function emailACorriger(quoi: 'annonce' | 'fiche', nom: string, motif: st
       <p style="margin:20px 0 0;">Une fois corrigée, nous la relisons de nouveau. Une question&nbsp;? Répondez simplement à cet e-mail.<br>Marc, fondateur de LocaDirect</p>`),
   }
 }
+
+/** Confirmation d'inscription aux bons plans (double confirmation) */
+export function emailConfirmationNewsletter(url: string, desinscription: string): { subject: string; html: string } {
+  return {
+    subject: 'Confirmez votre inscription aux bons plans LocaDirect',
+    html: gabarit(`
+          <p style="margin:0 0 12px;font-size:22px;font-weight:700;">Plus qu’un clic</p>
+          <p style="margin:0 0 16px;">Confirmez votre adresse pour recevoir chaque dimanche matin les bons plans LocaDirect&nbsp;: les nouveaux logements et les dernières minutes, en direct avec le propriétaire.</p>
+          ${bouton(url, 'Confirmer mon inscription')}
+          <p style="margin:16px 0 0;font-size:13px;color:#6B6A80;">Vous n’avez rien demandé&nbsp;? Ignorez cet e-mail, vous ne recevrez rien. <a href="${desinscription}" style="color:#6B6A80;">Ne plus rien recevoir</a></p>`),
+  }
+}

@@ -1,32 +1,46 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { Resend } from 'resend'
+import { randomBytes } from 'crypto'
+import { emailConfirmationNewsletter, EXPEDITEUR, REPONDRE_A } from '@/lib/emails'
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-)
+const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
+const resend = new Resend(process.env.RESEND_API_KEY)
+const SITE = process.env.NEXT_PUBLIC_APP_URL || 'https://www.loca-direct.fr'
+const EMAIL_OK = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export async function POST(req: Request) {
   try {
-    const { email } = await req.json()
-
-    if (!email || !email.includes('@')) {
-      return NextResponse.json({ error: 'Email invalide' }, { status: 400 })
+    const corps = await req.json()
+    const email = String(corps.email || '').toLowerCase().trim()
+    if (!EMAIL_OK.test(email) || email.length > 200) {
+      return NextResponse.json({ error: 'Cette adresse e-mail ne semble pas complète.' }, { status: 400 })
     }
+    const ville = typeof corps.ville === 'string' ? corps.ville.slice(0, 120) : null
+    const source = typeof corps.source === 'string' ? corps.source.slice(0, 200) : null
 
-    const { error } = await supabase
-      .from('newsletter')
-      .insert({ email: email.toLowerCase().trim() })
+    const { data: existant } = await supabase.from('newsletter').select('*').eq('email', email).maybeSingle()
+    // Déjà inscrit et confirmé : rien à faire
+    if (existant?.confirme && !existant?.desinscrit_le) return NextResponse.json({ success: true, deja: true })
 
+    const jeton = randomBytes(24).toString('hex')
+    const ligne = { email, jeton, ville, source, confirme: false, desinscrit_le: null }
+    const { error } = existant
+      ? await supabase.from('newsletter').update(ligne).eq('email', email)
+      : await supabase.from('newsletter').insert(ligne)
     if (error) {
-      if (error.code === '23505') {
-        return NextResponse.json({ error: 'Cet email est déjà inscrit' }, { status: 400 })
-      }
-      return NextResponse.json({ error: 'Une erreur est survenue' }, { status: 500 })
+      console.error('Newsletter :', error)
+      return NextResponse.json({ error: 'L’inscription n’a pas abouti. Réessayez dans un instant.' }, { status: 500 })
     }
 
+    const { subject, html } = emailConfirmationNewsletter(
+      `${SITE}/api/newsletter/confirmer?j=${jeton}`,
+      `${SITE}/api/newsletter/desinscrire?j=${jeton}`
+    )
+    await resend.emails.send({ from: EXPEDITEUR, replyTo: REPONDRE_A, to: email, subject, html })
     return NextResponse.json({ success: true })
   } catch (e) {
-    return NextResponse.json({ error: 'Une erreur est survenue' }, { status: 500 })
+    console.error('Newsletter :', e)
+    return NextResponse.json({ error: 'L’inscription n’a pas abouti. Réessayez dans un instant.' }, { status: 500 })
   }
 }

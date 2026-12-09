@@ -9,6 +9,7 @@ import PhotoLightbox from '@/components/PhotoLightbox'
 import SiteHeader from '@/components/site/SiteHeader'
 import ListingCard, { type ListingCardData } from '@/components/listing/ListingCard'
 import MediasAnnonce from '@/components/listing/MediasAnnonce'
+import InscriptionBonsPlans from '@/components/site/InscriptionBonsPlans'
 import AutreContact from '@/components/listing/AutreContact'
 import { useConseilsAvantContact } from '@/components/listing/ConseilsAvantContact'
 
@@ -419,6 +420,10 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
                 </p>
               </section>
             )}
+
+            <div className="rounded-[22px] bg-surface p-5 sm:p-6">
+              <InscriptionBonsPlans ville={vitrine.ville} />
+            </div>
 
             {texte(vitrine.numero_enregistrement) && (
               <p className="text-sm text-muted">Numéro d’enregistrement en mairie : {vitrine.numero_enregistrement}</p>
