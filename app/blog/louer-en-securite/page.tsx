@@ -3,14 +3,14 @@ import Link from 'next/link'
 import ArticleLayout, { articleStyles as s } from '@/components/article/ArticleLayout'
 
 const SLUG = 'louer-en-securite'
-const TITRE = 'Location de vacances entre particuliers : comment payer en sécurité'
+const TITRE = 'Location de vacances en direct : comment payer en sécurité'
 const CHAPEAU =
-  'Arrhes ou acompte, contrat, dépôt de garantie, moyens de paiement à éviter et réflexes si l’on vous a escroqué : le guide pour réserver une location de vacances entre particuliers sans prendre de risque.'
+  'Arrhes ou acompte, contrat, dépôt de garantie, moyens de paiement à éviter et réflexes si l’on vous a escroqué : le guide pour réserver une location de vacances en direct avec le propriétaire sans prendre de risque.'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Location entre particuliers : comment payer en sécurité' },
+  title: { absolute: 'Location vacances en direct : comment payer en sécurité' },
   description:
-    'Contrat, arrhes ou acompte, moyens de paiement à éviter : comment réserver une location de vacances entre particuliers sans risque, et que faire en cas d’arnaque.',
+    'Contrat, arrhes ou acompte, moyens de paiement à éviter : comment réserver une location de vacances en direct sans risque, et que faire en cas d’arnaque.',
   alternates: { canonical: `https://www.loca-direct.fr/blog/${SLUG}` },
   openGraph: {
     type: 'article',

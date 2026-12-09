@@ -26,7 +26,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: 'louer-en-securite',
-    titre: 'Location de vacances entre particuliers : comment payer en sécurité',
+    titre: 'Location de vacances en direct : comment payer en sécurité',
     description: 'Contrat, arrhes ou acompte, dépôt de garantie, moyens de paiement à éviter et réflexes en cas d’arnaque.',
     photo: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80',
     categorie: 'Conseils',

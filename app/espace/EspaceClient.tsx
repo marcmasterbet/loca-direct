@@ -218,7 +218,7 @@ function MesAnnonces({ vitrines, prestataires }: { vitrines: Vitrine[]; prestata
         {vitrines.length === 0 ? (
           <Vide
             titre="Publiez votre premier logement"
-            texte="Gratuit et sans commission : les voyageurs vous écrivent directement sur WhatsApp. Votre annonce est vérifiée puis mise en ligne."
+            texte="Gratuit et sans commission : les voyageurs vous écrivent directement sur WhatsApp. Votre annonce est relue puis mise en ligne."
             lien="/espace/ma-vitrine"
             libelle="Publier un logement"
           />

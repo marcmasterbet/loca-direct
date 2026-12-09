@@ -165,7 +165,7 @@ export default async function ArticleLayout({
               <section className={styles.sources} aria-labelledby="sources">
                 <h2 id="sources">Sources</h2>
                 <p>
-                  Informations vérifiées le {dateFr(misAJour)}. Les règles locales (plages, parcs, transports) peuvent
+                  Informations relues le {dateFr(misAJour)}. Les règles locales (plages, parcs, transports) peuvent
                   changer : vérifiez-les avant votre départ.
                 </p>
                 <ul>

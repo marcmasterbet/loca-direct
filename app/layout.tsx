@@ -59,7 +59,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
                 name: 'LocaDirect',
-                alternateName: ['Loca Direct', 'loca-direct.fr', 'Location Direct', 'Location en direct entre particuliers', 'Location en direct avec le propriétaire'],
+                alternateName: ['Loca Direct', 'loca-direct.fr', 'Location Direct', 'Location en direct avec le propriétaire'],
                 url: 'https://www.loca-direct.fr/',
               },
               {

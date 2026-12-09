@@ -69,7 +69,7 @@ export default async function DepartementPage({ params }: Props) {
       ? [
           {
             q: `Combien coûte une location de vacances ${d.nom} ?`,
-            r: `Sur LocaDirect, les logements ${d.nom} (${d.code}) démarrent à ${s.prixMin} € la nuit${s.prixMedian && s.total > 2 ? `, et la moitié coûte moins de ${s.prixMedian} € la nuit` : ''}. Le prix final se fixe directement avec le propriétaire, sans frais ajoutés.`,
+            r: `Sur LocaDirect, les logements ${d.nom} (${d.code}) démarrent à ${s.prixMin} € la nuit${s.prixMedian && s.total > 2 ? `, et la moitié coûte ${s.prixMedian} € la nuit ou moins` : ''}. Le prix final se fixe directement avec le propriétaire, sans frais ajoutés.`,
           },
         ]
       : []),
