@@ -135,14 +135,13 @@ export function emailConfirmationNewsletter(url: string, desinscription: string)
   }
 }
 
-/** Bienvenue aux bons plans : inscription immédiate, désinscription en un clic */
-export function emailBienvenueNewsletter(logements: string, desinscription: string): { subject: string; html: string } {
+/** Bienvenue aux bons plans : simple confirmation, aux couleurs du site */
+export function emailBienvenueNewsletter(_logements: string, desinscription: string): { subject: string; html: string } {
   return {
-    subject: 'Bienvenue dans les bons plans LocaDirect',
+    subject: 'Vous êtes inscrit aux bons plans LocaDirect',
     html: gabarit(`
-          <p style="margin:0 0 12px;font-size:22px;font-weight:700;">C’est noté&nbsp;!</p>
-          <p style="margin:0 0 16px;">Chaque dimanche matin, vous recevrez les nouveaux logements et les dernières minutes, toujours en direct avec le propriétaire, sans commission.</p>
-          ${bouton(logements, 'Voir les logements')}
-          <p style="margin:16px 0 0;font-size:13px;color:#6B6A80;">Vous ne vous êtes pas inscrit, ou vous changez d’avis&nbsp;? <a href="${desinscription}" style="color:#6B6A80;">Se désinscrire en un clic</a></p>`),
+          <p style="margin:0 0 12px;font-size:22px;font-weight:700;color:#3F22C9;">Vous êtes inscrit ✓</p>
+          <p style="margin:0;">Rendez-vous dimanche matin pour vos premiers bons plans.</p>
+          <p style="margin:20px 0 0;font-size:12px;color:#8A899C;"><a href="${desinscription}" style="color:#8A899C;">Se désinscrire</a></p>`),
   }
 }
