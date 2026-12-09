@@ -13,7 +13,7 @@ import { LOGEMENT_VIDE, type DonneesLogement } from '@/lib/formulaire-logement'
 
 const TYPES_LOGEMENT = ['Appartement', 'Maison', 'Gîte', 'Villa', 'Chalet', 'Mobil-home', 'Studio', 'Chambre', 'Autre']
 const TYPES_LOCATION = ['Courte durée', 'Longue durée', 'Les deux']
-const DUREES_MIN = ['1 nuit', '2 nuits', '1 semaine', '1 mois']
+const DUREES_MIN = ['1 nuit', '2 nuits', '3 nuits', '4 nuits', '5 nuits', '6 nuits', '1 semaine', '10 nuits', '2 semaines', '3 semaines', '1 mois']
 const MAX_PHOTOS = 10
 
 /** Mêmes identifiants qu'avant : les annonces existantes gardent leurs équipements */
@@ -497,7 +497,7 @@ function EtapePrix({ d, maj, erreurs }: PropsEtape) {
       </fieldset>
       <Grille>
         <Champ label="Disponible à partir du" type="date" value={d.disponible_du} onChange={v => maj('disponible_du', v)} />
-        <Choix label="Durée minimum" value={d.duree_min} onChange={v => maj('duree_min', v)} options={DUREES_MIN} />
+        <Choix label="Nombre de nuits minimum" value={d.duree_min} onChange={v => maj('duree_min', v)} options={DUREES_MIN} aide="Le séjour le plus court que vous acceptez. Il s’affiche sous le prix de l’annonce." />
         <Choix label="Type de location" value={d.type_location} onChange={v => maj('type_location', v)} options={TYPES_LOCATION} />
       </Grille>
     </>

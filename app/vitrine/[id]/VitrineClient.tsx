@@ -113,7 +113,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
   const bonASavoir = [
     ['Arrivée', texte(regles.heure_arrivee)],
     ['Départ', texte(regles.heure_depart)],
-    ['Durée minimum', texte(vitrine.duree_min)],
+    ['Séjour minimum', texte(vitrine.duree_min)],
     ['Caution', euros(vitrine.caution)],
     ['Ménage', vitrine.menage_inclus ? 'Inclus' : null],
     ['Charges', vitrine.charges_incluses ? 'Incluses' : null],
@@ -146,6 +146,9 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
           {Number(vitrine.frais_sur_place).toLocaleString('fr-FR', { minimumFractionDigits: Number(vitrine.frais_sur_place) % 1 ? 2 : 0, maximumFractionDigits: 2 })}
           &nbsp;€ {vitrine.frais_sur_place_unite === 'nuit' ? 'par nuit' : 'par personne et par nuit'}, à payer sur place
         </p>
+      )}
+      {texte(vitrine.duree_min) && texte(vitrine.duree_min) !== '1 nuit' && (
+        <p className="text-sm font-semibold text-ink">Séjour minimum : {texte(vitrine.duree_min)}</p>
       )}
       {vitrine.taxe_sejour && !(Number(vitrine.frais_sur_place) > 0) && (
         <p className="text-sm text-ink-soft">+ taxe de séjour en supplément, selon le nombre d’adultes</p>
