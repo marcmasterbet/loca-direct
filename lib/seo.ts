@@ -63,9 +63,27 @@ function sansPetitMotFinal(t: string): string {
 }
 
 /** Titre Google d'une annonce : le nom de la ville est toujours gardé en entier. */
+const sansAccent = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+
+// Mots qui disent déjà ce qu'on loue : s'il y en a un, on ne touche pas au titre
+const MOTS_LOGEMENT =
+  /\b(appartement|appart|maison|gite|villa|chalet|mobil[- ]?home|mobile[- ]?home|studio|chambre|logement|location|duplex|loft|bungalow|cabane|roulotte|yourte|tiny|peniche|mas|bastide|longere|ferme|cottage|t[1-6]|f[1-6]|residence|pavillon|camping|caravane|chateau|manoir|moulin|domaine|suite)s?\b/
+
+/** Ajoute le type de logement devant un titre qui ne dit pas ce qu'on loue */
+export function titreAvecType(titre: string, type?: string | null): string {
+  const propre = titre.replace(/\s+/g, ' ').trim()
+  const t = type?.trim()
+  if (!t || t === 'Autre' || MOTS_LOGEMENT.test(sansAccent(propre))) return propre
+  return `${t} : ${propre}`
+}
+
 export function titreAnnonce(titre: string, ville: string | null, max = 60): string {
   const propre = titre.replace(/\s+/g, ' ').trim()
   if (!ville) return titreGoogle(propre, max)
+  // La ville est déjà dans le titre : on ne la répète pas
+  if (sansAccent(propre).includes(sansAccent(ville.trim()))) {
+    return `${propre} | LocaDirect`.length <= max ? `${propre} | LocaDirect` : titreGoogle(propre, max)
+  }
   const fin = ` à ${ville.trim()}`
   const complet = `${propre}${fin}`
   if (`${complet} | LocaDirect`.length <= max) return `${complet} | LocaDirect`

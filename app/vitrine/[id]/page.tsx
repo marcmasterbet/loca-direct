@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import VitrineClient, { type Voisin } from './VitrineClient'
 import { getSessionUserId } from '@/lib/session'
 import { centreCommune } from '@/lib/geo'
-import { SITE_URL, STATUTS_VISIBLES, titreAnnonce } from '@/lib/seo'
+import { SITE_URL, STATUTS_VISIBLES, titreAnnonce, titreAvecType } from '@/lib/seo'
 import { slugifier, slugRegion } from '@/lib/france'
 
 export const dynamic = 'force-dynamic'
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = resume.length >= 70 ? resume : [resume.replace(/[.!]?$/, resume ? '.' : ''), genere].filter(Boolean).join(' ')
 
   return {
-    title: { absolute: titreAnnonce(vitrine.titre || vitrine.type_logement || 'Location de vacances', vitrine.ville) },
+    title: { absolute: titreAnnonce(vitrine.titre ? titreAvecType(vitrine.titre, vitrine.type_logement) : vitrine.type_logement || 'Location de vacances', vitrine.ville) },
     description: description.length > 160 ? `${description.slice(0, 157).trimEnd()}…` : description,
     alternates: { canonical: `${SITE_URL}/vitrine/${id}` },
     openGraph: {
