@@ -31,11 +31,9 @@ export const metadata: Metadata = {
     description: "Location de vacances en direct avec le propriétaire, sans commission. Maisons, gîtes, chien accepté, contact WhatsApp.",
     url: "https://www.loca-direct.fr",
   },
+  // Sans titre ni description ici : chaque page garde les siens (repris de son openGraph)
   twitter: {
     card: "summary_large_image",
-    title: "Location vacances en direct sans commission",
-    description:
-      "Maisons, appartements et gîtes en France, loués par leurs propriétaires. Chien accepté. Écrivez directement sur WhatsApp, sans commission ni frais.",
   },
   robots: {
     index: true,

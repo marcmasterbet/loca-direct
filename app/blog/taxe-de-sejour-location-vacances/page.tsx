@@ -44,6 +44,7 @@ const SOURCES = [
   { titre: 'Service-public.fr — Taxe de séjour sur les hébergements touristiques', url: 'https://entreprendre.service-public.gouv.fr/vosdroits/F743' },
   { titre: 'Economie.gouv.fr — Taxe de séjour : les tarifs', url: 'https://www.economie.gouv.fr/particuliers/taxe-sejour-tarifs' },
   { titre: 'Collectivités locales — Taxe de séjour (barèmes et taxes additionnelles)', url: 'https://www.collectivites-locales.gouv.fr/taxe-de-sejour' },
+  { titre: 'L’Écho touristique (4 décembre 2026) — Taxe de séjour : la surtaxe régionale votée au Sénat dans le PLF 2027', url: 'https://www.lechotouristique.com/france/taxe-de-sejour-les-professionnels-demandent-le-retrait-d-une-surtaxe-de-30' },
 ]
 
 export default function Article() {
