@@ -34,7 +34,7 @@ export default function ConfidentialitePage() {
         <tbody>
           <tr>
             <td>E-mail laissé pour recevoir les bons plans (et la ville de l’annonce où vous l’avez laissé)</td>
-            <td>Vous envoyer un e-mail par semaine avec les nouveaux logements et les dernières minutes, après confirmation de votre adresse. Désinscription en un clic dans chaque e-mail&nbsp;; l’adresse est effacée sur simple demande.</td>
+            <td>Vous envoyer un e-mail par semaine avec les nouveaux logements et les dernières minutes. Désinscription en un clic dans chaque e-mail&nbsp;; l’adresse est effacée sur simple demande.</td>
             <td>Consentement</td>
           </tr>
           <tr>

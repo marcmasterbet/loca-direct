@@ -21,7 +21,7 @@ export default function InscriptionBonsPlans({ ville, sombre = false }: { ville?
       const d = await r.json()
       if (!r.ok) throw new Error(d.error)
       setEtat('ok')
-      setMessage(d.deja ? 'Vous êtes déjà inscrit : à dimanche !' : 'Presque fini : cliquez sur le lien que nous venons de vous envoyer par e-mail.')
+      setMessage(d.deja ? 'Vous êtes déjà inscrit : à dimanche !' : 'C’est noté : rendez-vous dimanche matin dans votre boîte e-mail.')
     } catch (err) {
       setEtat('erreur')
       setMessage(err instanceof Error && err.message ? err.message : 'L’inscription n’a pas abouti. Réessayez dans un instant.')

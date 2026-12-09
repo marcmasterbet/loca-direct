@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
 import { randomBytes } from 'crypto'
-import { emailConfirmationNewsletter, EXPEDITEUR, REPONDRE_A } from '@/lib/emails'
+import { emailBienvenueNewsletter, EXPEDITEUR, REPONDRE_A } from '@/lib/emails'
 
 const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
 const resend = new Resend(process.env.RESEND_API_KEY)
@@ -24,7 +24,8 @@ export async function POST(req: Request) {
     if (existant?.confirme && !existant?.desinscrit_le) return NextResponse.json({ success: true, deja: true })
 
     const jeton = randomBytes(24).toString('hex')
-    const ligne = { email, jeton, ville, source, confirme: false, desinscrit_le: null }
+    // Inscription immédiate (pas de clic de confirmation demandé) ; e-mail de bienvenue avec désinscription
+    const ligne = { email, jeton, ville, source, confirme: true, confirme_le: new Date().toISOString(), desinscrit_le: null }
     const { error } = existant
       ? await supabase.from('newsletter').update(ligne).eq('email', email)
       : await supabase.from('newsletter').insert(ligne)
@@ -33,11 +34,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'L’inscription n’a pas abouti. Réessayez dans un instant.' }, { status: 500 })
     }
 
-    const { subject, html } = emailConfirmationNewsletter(
-      `${SITE}/api/newsletter/confirmer?j=${jeton}`,
-      `${SITE}/api/newsletter/desinscrire?j=${jeton}`
-    )
-    await resend.emails.send({ from: EXPEDITEUR, replyTo: REPONDRE_A, to: email, subject, html })
+    const { subject, html } = emailBienvenueNewsletter(`${SITE}/logements`, `${SITE}/api/newsletter/desinscrire?j=${jeton}`)
+    await resend.emails.send({
+      from: EXPEDITEUR,
+      replyTo: REPONDRE_A,
+      to: email,
+      subject,
+      html,
+      headers: {
+        'List-Unsubscribe': `<${SITE}/api/newsletter/desinscrire?j=${jeton}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+    })
     return NextResponse.json({ success: true })
   } catch (e) {
     console.error('Newsletter :', e)
