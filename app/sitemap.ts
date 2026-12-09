@@ -98,6 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     { url: `${BASE_URL}/publier`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/rejoindre-annuaire`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/bons-plans`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
     {
       url: `${BASE_URL}/logements/chiens`,
       lastModified: now,

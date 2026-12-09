@@ -11,6 +11,7 @@ const COLONNES = [
       { href: '/logements/chiens', label: 'Chien accepté' },
       { href: '/blog/louer-en-securite', label: 'Louer en sécurité' },
       { href: '/blog', label: 'Le guide' },
+      { href: '/bons-plans', label: 'Les bons plans' },
     ],
   },
   {
