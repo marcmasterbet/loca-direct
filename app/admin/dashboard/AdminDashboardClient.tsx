@@ -557,6 +557,12 @@ function CarteLogement({ v }: { v: Vitrine }) {
         </p>
       )}
 
+      <Link
+        href={`/admin/vitrines/${v.id}/modifier`}
+        className="inline-flex min-h-[44px] items-center self-start rounded-[12px] bg-brand-soft px-4 text-base font-semibold text-brand-strong no-underline hover:bg-brand hover:text-white"
+      >
+        Modifier toute l’annonce
+      </Link>
       <BadgePro id={v.id} actif={!!v.est_professionnel} />
       <BadgePro
         id={v.id}

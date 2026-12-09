@@ -190,7 +190,15 @@ function verifier(d: DonneesLogement, champs: (keyof DonneesLogement)[], requis:
 
 /* ───────────── Formulaire ───────────── */
 
-export default function FormulaireLogement({ initial, id }: { initial?: DonneesLogement; id?: string }) {
+export default function FormulaireLogement({
+  initial,
+  id,
+  retour = { href: '/espace', label: 'Retour à mon espace' },
+}: {
+  initial?: DonneesLogement
+  id?: string
+  retour?: { href: string; label: string }
+}) {
   const router = useRouter()
   const creation = !id
   const [d, setD] = useState<DonneesLogement>(initial ?? LOGEMENT_VIDE)
@@ -296,8 +304,8 @@ export default function FormulaireLogement({ initial, id }: { initial?: DonneesL
           <p aria-live="polite" className="mr-auto text-base font-semibold text-mint-ink">
             {enregistre ? 'Modifications enregistrées' : ''}
           </p>
-          <Link href="/espace" className="inline-flex min-h-[48px] items-center rounded-[14px] px-4 text-base font-semibold text-ink-soft no-underline hover:bg-surface">
-            Retour à mon espace
+          <Link href={retour.href} className="inline-flex min-h-[48px] items-center rounded-[14px] px-4 text-base font-semibold text-ink-soft no-underline hover:bg-surface">
+            {retour.label}
           </Link>
           <button
             type="button"

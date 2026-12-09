@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { champsMedias, enregistrerAvecRepli } from '@/lib/medias-serveur'
-import { getSessionUserId } from '@/lib/session'
+import { getSessionUserId, isAdmin } from '@/lib/session'
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -11,7 +11,9 @@ const supabase = createClient(
 export async function POST(req: Request) {
   try {
     const userId = await getSessionUserId()
-    if (!userId) return NextResponse.json({ error: 'Non connecté' }, { status: 401 })
+    // L'admin peut modifier n'importe quelle annonce avec le même formulaire que le propriétaire
+    const admin = await isAdmin()
+    if (!userId && !admin) return NextResponse.json({ error: 'Non connecté' }, { status: 401 })
 
     const data = await req.json()
     if (!data.id) return NextResponse.json({ error: 'ID manquant' }, { status: 400 })
@@ -20,12 +22,9 @@ export async function POST(req: Request) {
     }
 
     // Vérifie que la vitrine appartient bien à cet utilisateur
-    const { data: existing, error: fetchError } = await supabase
-      .from('vitrines')
-      .select('id')
-      .eq('id', data.id)
-      .eq('user_id', userId)
-      .single()
+    let requete = supabase.from('vitrines').select('id').eq('id', data.id)
+    if (!admin) requete = requete.eq('user_id', userId)
+    const { data: existing, error: fetchError } = await requete.single()
 
     if (fetchError || !existing) {
       return NextResponse.json({ error: 'Annonce introuvable ou non autorisée' }, { status: 403 })
@@ -73,11 +72,10 @@ export async function POST(req: Request) {
         ...('numero_enregistrement' in data ? { numero_enregistrement: data.numero_enregistrement || null } : {}),
       }
     const envoyer = (valeurs: Record<string, unknown>) =>
-      supabase
-        .from('vitrines')
-        .update(valeurs)
-        .eq('id', data.id)
-        .eq('user_id', userId)
+      (admin
+        ? supabase.from('vitrines').update(valeurs).eq('id', data.id)
+        : supabase.from('vitrines').update(valeurs).eq('id', data.id).eq('user_id', userId)
+      )
         .select()
         .single()
     const { data: vitrine, error } = await enregistrerAvecRepli(envoyer, champs, champsMedias(data))
