@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Logo from './Logo'
 import LienCookies from './LienCookies'
-import InscriptionBonsPlans from './InscriptionBonsPlans'
+import BonsPlansPied from './BonsPlansPied'
 
 const COLONNES = [
   {
@@ -61,9 +61,7 @@ export default function SiteFooter() {
             ))}
           </nav>
         </div>
-        <div className="max-w-[640px] border-t border-line pt-8">
-          <InscriptionBonsPlans />
-        </div>
+        <BonsPlansPied />
         <p className="text-sm text-muted">© {new Date().getFullYear()} LocaDirect</p>
       </div>
     </footer>

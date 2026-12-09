@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import SiteHeader from '@/components/site/SiteHeader'
-import SiteFooter from '@/components/site/SiteFooter'
 
 export const metadata: Metadata = { title: 'Les bons plans LocaDirect', robots: { index: false, follow: true } }
 
@@ -22,7 +21,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ e
         <p className="text-base leading-relaxed text-ink-soft">{texte}</p>
         <Link href="/logements" className="self-start font-semibold text-brand-strong">Voir les logements</Link>
       </main>
-      <SiteFooter />
     </>
   )
 }

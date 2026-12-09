@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import SiteHeader from '@/components/site/SiteHeader'
-import SiteFooter from '@/components/site/SiteFooter'
 import InscriptionBonsPlans from '@/components/site/InscriptionBonsPlans'
 import { SITE_URL } from '@/lib/seo'
 
@@ -32,7 +31,6 @@ export default function Page() {
           <InscriptionBonsPlans />
         </div>
       </main>
-      <SiteFooter />
     </>
   )
 }
