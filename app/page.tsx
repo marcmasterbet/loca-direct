@@ -1,3 +1,4 @@
+import { prixNuitValide } from '@/lib/prix'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { createClient } from '@supabase/supabase-js'
@@ -49,7 +50,7 @@ export default async function Accueil() {
               id: v.id,
               titre: v.titre?.trim() || v.type_logement || 'Logement',
               ville: v.ville || '',
-              prix: v.prix_nuit,
+              prix: prixNuitValide(v.prix_nuit),
               chien: accepteGrandChien(v.equipements),
               lngLat,
             }

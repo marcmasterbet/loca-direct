@@ -1,3 +1,4 @@
+import { prixNuitValide } from '@/lib/prix'
 import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const chien = Array.isArray(vitrine.equipements) && vitrine.equipements.includes('chien_10kg')
   const title = `${vitrine.titre} à ${vitrine.ville}`
-  const genere = `${vitrine.type_logement || 'Location de vacances'} à ${vitrine.ville}${vitrine.capacite ? ` pour ${vitrine.capacite} personnes` : ''}${chien ? ', chien accepté' : ''}, à partir de ${vitrine.prix_nuit} € la nuit. Location en direct, sans commission.`
+  const genere = `${vitrine.type_logement || 'Location de vacances'} à ${vitrine.ville}${vitrine.capacite ? ` pour ${vitrine.capacite} personnes` : ''}${chien ? ', chien accepté' : ''}${prixNuitValide(vitrine.prix_nuit) ? `, à partir de ${prixNuitValide(vitrine.prix_nuit)} € la nuit` : ''}. Location en direct, sans commission.`
   // Un résumé trop court est complété par la phrase générée
   const resume = vitrine.description_courte?.trim() || ''
   const description = resume.length >= 70 ? resume : [resume.replace(/[.!]?$/, resume ? '.' : ''), genere].filter(Boolean).join(' ')
@@ -126,7 +127,7 @@ export default async function VitrinePage({ params }: Props) {
         floorSize: vitrine.surface ? { '@type': 'QuantitativeValue', value: Number(vitrine.surface), unitCode: 'MTK' } : undefined,
         petsAllowed: (vitrine.equipements || []).includes('chien_10kg') || (vitrine.equipements || []).includes('animaux'),
       },
-      priceRange: vitrine.prix_nuit ? `${vitrine.prix_nuit} € la nuit` : undefined,
+      priceRange: prixNuitValide(vitrine.prix_nuit) ? `${prixNuitValide(vitrine.prix_nuit)} € la nuit` : undefined,
     },
     {
       '@context': 'https://schema.org',

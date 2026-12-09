@@ -1,3 +1,4 @@
+import { prixNuitValide } from '@/lib/prix'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -55,12 +56,14 @@ export default function ListingCard({ v, badge, surFond = false, priorite = fals
           <strong className="truncate text-base font-bold">{titre}</strong>
           <span className="truncate text-sm text-muted">{v.ville}</span>
         </div>
-        {v.prix_nuit ? (
+        {prixNuitValide(v.prix_nuit) ? (
           <span className="whitespace-nowrap text-base">
-            <strong className="font-bold tabular-nums">{Math.round(v.prix_nuit)}&nbsp;€</strong>
+            <strong className="font-bold tabular-nums">{Math.round(prixNuitValide(v.prix_nuit)!)}&nbsp;€</strong>
             <span className="text-muted">&nbsp;/&nbsp;nuit</span>
           </span>
-        ) : null}
+        ) : (
+          <span className="whitespace-nowrap text-sm font-semibold text-ink-soft">Prix : me contacter</span>
+        )}
       </div>
     </Link>
   )

@@ -1,5 +1,6 @@
 'use client'
 
+import { prixNuitValide } from '@/lib/prix'
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -123,7 +124,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
     ['Fêtes', texte(regles.fetes)],
   ].filter(([, v]) => v) as [string, string][]
 
-  const prix = euros(vitrine.prix_nuit)
+  const prix = euros(prixNuitValide(vitrine.prix_nuit))
   const conseils = useConseilsAvantContact()
   const lienWhatsapp = `/api/whatsapp?logement=${vitrine.id}`
 
@@ -135,7 +136,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
             <strong className="text-[32px] font-bold tracking-[-0.03em] text-ink">{prix}</strong> la nuit
           </p>
         ) : (
-          <p className="text-base text-ink-soft">Prix à voir avec le propriétaire</p>
+          <p className="text-base font-semibold text-ink">Prix : me contacter</p>
         )}
         <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${statut.classe}`}>{statut.label}</span>
       </div>
@@ -477,7 +478,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
               <strong className="text-xl font-bold text-ink">{prix}</strong> la nuit
             </>
           ) : (
-            vitrine.ville
+            <strong className="font-bold text-ink">Prix : me contacter</strong>
           )}
         </p>
         {peutContacter ? (

@@ -1,3 +1,4 @@
+import { prixNuitValide } from './prix'
 // Régions de France métropolitaine : nom tel qu'enregistré dans la base,
 // adresse de la page région, et place sur la carte en tuiles de l'accueil.
 
@@ -72,8 +73,8 @@ export function statistiques(
   liste: { ville?: string | null; prix_nuit?: number | null; statut?: string | null; equipements?: unknown }[]
 ): Statistiques {
   const prix = liste
-    .map(v => Number(v.prix_nuit))
-    .filter(n => Number.isFinite(n) && n > 0)
+    .map(v => prixNuitValide(v.prix_nuit))
+    .filter((n): n is number => n !== null)
     .sort((a, b) => a - b)
   const villes = new Map<string, { nom: string; slug: string; nombre: number }>()
   for (const v of liste) {
