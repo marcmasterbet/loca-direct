@@ -9,6 +9,7 @@ import PhotoLightbox from '@/components/PhotoLightbox'
 import { Champ } from '@/components/forms/Champ'
 import { Case, Choix, Grille, TeleversementPhotos, Zone } from '@/components/espace/briques'
 import { METIERS } from '@/lib/prestataires'
+import { DUREES_MIN, TYPES_LOGEMENT } from '@/components/espace/FormulaireLogement'
 import { PAYS } from '@/lib/regions'
 
 /* ───────────── Types ───────────── */
@@ -40,6 +41,11 @@ type Vitrine = Proprio & {
   motif_refus?: string | null
   nb_vues?: number | null
   created_at: string
+  duree_min?: string | null
+  taxe_sejour?: boolean | null
+  frais_sur_place?: number | null
+  frais_sur_place_unite?: string | null
+  capacite?: number | null
 }
 
 type Prestataire = Proprio & {
@@ -487,6 +493,12 @@ function CarteLogement({ v }: { v: Vitrine }) {
     description_longue: t(v.description_longue),
     whatsapp: t(v.whatsapp),
     photos: v.photos || [],
+    type_logement: t(v.type_logement),
+    capacite: t(v.capacite),
+    duree_min: t(v.duree_min) || '1 nuit',
+    taxe_sejour: !!v.taxe_sejour,
+    frais_sur_place: t(v.frais_sur_place),
+    frais_sur_place_unite: v.frais_sur_place_unite === 'nuit' ? 'nuit' : 'personne',
   })
   const maj = <K extends keyof typeof d>(k: K, val: (typeof d)[K]) => setD(p => ({ ...p, [k]: val }))
 
@@ -527,6 +539,8 @@ function CarteLogement({ v }: { v: Vitrine }) {
           ['Lieu', [v.ville, v.code_postal, v.region, v.pays !== 'France' ? v.pays : null].filter(Boolean).join(', ')],
           ['Prix', v.prix_nuit ? `${v.prix_nuit} € / nuit` : ''],
           ['Type', v.type_logement],
+          ['Séjour minimum', v.duree_min],
+          ['Taxe de séjour', v.taxe_sejour ? 'En supplément' : ''],
           ['Propriétaire', v.directloca_users?.email],
           ['WhatsApp', v.whatsapp],
           ['N° d’enregistrement', v.numero_enregistrement],
@@ -569,7 +583,18 @@ function CarteLogement({ v }: { v: Vitrine }) {
             <Champ label="Prix par nuit (€)" type="number" value={d.prix_nuit} onChange={x => maj('prix_nuit', x)} />
             <Champ label="Prix par semaine (€)" type="number" value={d.prix_semaine} onChange={x => maj('prix_semaine', x)} />
             <Champ label="Prix par mois (€)" type="number" value={d.prix_mois} onChange={x => maj('prix_mois', x)} />
+            <Choix label="Type de logement" value={d.type_logement} onChange={x => maj('type_logement', x)} options={TYPES_LOGEMENT} />
+            <Champ label="Nombre de personnes" type="number" value={d.capacite} onChange={x => maj('capacite', x)} />
+            <Choix label="Nombre de nuits minimum" value={d.duree_min} onChange={x => maj('duree_min', x)} options={DUREES_MIN} />
+            <Champ label="À payer sur place (€)" type="number" value={d.frais_sur_place} onChange={x => maj('frais_sur_place', x)} />
+            <Choix
+              label="Montant sur place compté"
+              value={d.frais_sur_place_unite === 'nuit' ? 'par nuit' : 'par personne et par nuit'}
+              onChange={x => maj('frais_sur_place_unite', x === 'par nuit' ? 'nuit' : 'personne')}
+              options={['par personne et par nuit', 'par nuit']}
+            />
           </Grille>
+          <Case label="Taxe de séjour en supplément" checked={d.taxe_sejour} onChange={x => maj('taxe_sejour', x)} />
           <Zone label="Résumé" rows={2} value={d.description_courte} onChange={x => maj('description_courte', x)} />
           <Zone label="Description complète" rows={6} value={d.description_longue} onChange={x => maj('description_longue', x)} />
           <TeleversementPhotos id={`photos-${v.id}`} photos={d.photos} onChange={p => maj('photos', p)} />

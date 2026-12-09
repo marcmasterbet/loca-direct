@@ -11,9 +11,9 @@ import { Bloc, Case, Choix, Grille, TeleversementPhotos, Zone } from './briques'
 
 import { LOGEMENT_VIDE, type DonneesLogement } from '@/lib/formulaire-logement'
 
-const TYPES_LOGEMENT = ['Appartement', 'Maison', 'Gîte', 'Villa', 'Chalet', 'Mobil-home', 'Studio', 'Chambre', 'Autre']
+export const TYPES_LOGEMENT = ['Appartement', 'Maison', 'Gîte', 'Villa', 'Chalet', 'Mobil-home', 'Studio', 'Chambre', 'Autre']
 const TYPES_LOCATION = ['Courte durée', 'Longue durée', 'Les deux']
-const DUREES_MIN = ['1 nuit', '2 nuits', '3 nuits', '4 nuits', '5 nuits', '6 nuits', '1 semaine', '10 nuits', '2 semaines', '3 semaines', '1 mois']
+export const DUREES_MIN = ['1 nuit', '2 nuits', '3 nuits', '4 nuits', '5 nuits', '6 nuits', '1 semaine', '10 nuits', '2 semaines', '3 semaines', '1 mois']
 const MAX_PHOTOS = 10
 
 /** Mêmes identifiants qu'avant : les annonces existantes gardent leurs équipements */

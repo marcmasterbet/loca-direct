@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   if (data.description_longue !== undefined) update.description_longue = data.description_longue
   if (data.whatsapp !== undefined) update.whatsapp = data.whatsapp
   if (data.photos !== undefined) update.photos = data.photos
-  if (data.type_logement !== undefined) update.type_logement = data.type_logement
+  if (data.type_logement) update.type_logement = data.type_logement
   if (data.code_postal !== undefined) update.code_postal = data.code_postal
   if (data.quartier !== undefined) update.quartier = data.quartier
   if (data.surface !== undefined) update.surface = parseInt(data.surface) || null
@@ -51,6 +51,13 @@ export async function POST(req: Request) {
   if (data.equipements !== undefined) update.equipements = data.equipements
   if (typeof data.est_professionnel === 'boolean') update.est_professionnel = data.est_professionnel
   if (typeof data.masquer_telephone === 'boolean') update.masquer_telephone = data.masquer_telephone
+  if (typeof data.duree_min === 'string' && data.duree_min.trim()) update.duree_min = data.duree_min.trim().slice(0, 40)
+  if (typeof data.taxe_sejour === 'boolean') update.taxe_sejour = data.taxe_sejour
+  if ('frais_sur_place' in data) {
+    const n = Number(String(data.frais_sur_place ?? '').replace(',', '.'))
+    update.frais_sur_place = n > 0 && n < 1000 ? Math.round(n * 100) / 100 : null
+    update.frais_sur_place_unite = data.frais_sur_place_unite === 'nuit' ? 'nuit' : 'personne'
+  }
   update.updated_at = new Date().toISOString()
 
   const { error } = await supabase
