@@ -32,9 +32,12 @@ export default function BonsPlansCompact({ className = '' }: { className?: strin
       aria-labelledby={`${id}-t`}
       className={`pointer-events-auto w-[340px] flex-col gap-2 rounded-[16px] bg-white p-3 shadow-[0_0_0_1px_#e4e3ee,0_4px_16px_rgba(23,22,42,0.08)] ${className}`}
     >
-      <h2 id={`${id}-t`} className="text-[15px] font-bold text-ink">
-        Les bons plans chaque dimanche matin
-      </h2>
+      <div className="flex flex-col gap-0.5">
+        <h2 id={`${id}-t`} className="text-[15px] font-bold text-ink">
+          Les dernières minutes, avant tout le monde
+        </h2>
+        <p className="text-sm text-ink-soft">Chaque dimanche, les nouveaux logements et les dates qui se libèrent.</p>
+      </div>
       {etat === 'ok' ? (
         <p role="status" className="text-sm font-semibold text-brand-strong">C’est noté : à dimanche !</p>
       ) : (
