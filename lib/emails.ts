@@ -4,7 +4,7 @@ export const EXPEDITEUR = 'LocaDirect <bienvenue@loca-direct.fr>'
 export const REPONDRE_A = 'contact@seokraft.fr'
 const SITE = process.env.NEXT_PUBLIC_APP_URL || 'https://www.loca-direct.fr'
 
-const echapper = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+export const echapper = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
 
 export function bouton(href: string, texte: string) {
   return `<a href="${href}" style="display:inline-block;background:#5534E8;color:#ffffff;padding:14px 26px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px;margin:8px 0;">${echapper(texte)}</a>`

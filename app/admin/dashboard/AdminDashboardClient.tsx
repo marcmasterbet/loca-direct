@@ -818,6 +818,9 @@ function AbonnesBonsPlans() {
             ? <><strong className="text-ink tabular-nums">{infos.abonnes.toLocaleString('fr-FR')}</strong> abonnés aux bons plans{infos.enAttente ? ` · ${infos.enAttente} en attente de confirmation` : ''}</>
             : 'Abonnés aux bons plans…'}
       </p>
+      <Link href="/admin/bons-plans" className="flex min-h-[44px] items-center rounded-[12px] bg-brand px-3 font-semibold text-white no-underline hover:bg-brand-strong">
+        Préparer les bons plans
+      </Link>
       <a href="/api/admin-newsletter?format=csv" className="flex min-h-[44px] items-center rounded-[12px] px-3 font-semibold text-brand-strong hover:bg-brand-soft">
         Télécharger la liste
       </a>
