@@ -182,6 +182,8 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
         // Pas de dézoom au-delà de la France entière.
         map.setMinZoom(Math.max(3.5, map.getZoom() - 0.4))
         map.addSource('contour-france', { type: 'geojson', data: CONTOUR_FRANCE })
+        // Le masque et la bordure passent SOUS les noms de villes, pour ne pas les couper
+        const premiersNoms = map.getStyle().layers?.find(l => l.type === 'symbol')?.id
         map.addLayer({
           id: 'hors-france',
           type: 'fill',
@@ -191,7 +193,7 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
             'fill-color': COULEUR_HORS_FRANCE,
             'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8, 1, 10, 0],
           },
-        })
+        }, premiersNoms)
         map.addLayer({
           id: 'bord-france',
           type: 'line',
@@ -202,7 +204,7 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
             'line-width': 1.5,
             'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 1, 10, 0],
           },
-        })
+        }, premiersNoms)
         setPrete(true)
       })
       carte.current = map
