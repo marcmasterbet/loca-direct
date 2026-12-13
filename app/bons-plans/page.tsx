@@ -5,7 +5,7 @@ import { SITE_URL } from '@/lib/seo'
 
 const TITRE = 'Bons plans location vacances en direct | LocaDirect'
 const DESCRIPTION =
-  'Chaque dimanche matin, recevez les nouveaux logements et les dernières minutes, en direct avec le propriétaire et sans commission.'
+  'Chaque dimanche matin, recevez notre sélection de logements de vacances en direct avec le propriétaire, sans commission.'
 
 export const metadata: Metadata = {
   title: { absolute: TITRE },
@@ -24,7 +24,7 @@ export default function Page() {
             Les bons plans, chaque dimanche matin
           </h1>
           <p className="text-lg leading-relaxed text-ink-soft">
-            Les nouveaux logements et les dernières minutes, toujours en direct avec le propriétaire, sans commission.
+            Notre sélection de logements de vacances, toujours en direct avec le propriétaire, sans commission.
           </p>
         </div>
         <div className="rounded-[26px] bg-white p-6 shadow-[0_0_0_1px_#e4e3ee,0_8px_24px_rgba(23,22,42,0.06)] sm:p-8">

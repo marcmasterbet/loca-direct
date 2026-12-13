@@ -69,11 +69,10 @@ export default function Article() {
         <li><strong>Soyez souple sur le lieu</strong> : cherchez par région ou département plutôt que dans une seule ville.</li>
         <li><strong>Soyez souple sur les dates</strong> : un départ le dimanche ou le lundi est souvent plus facile à trouver.</li>
         <li><strong>Écrivez à plusieurs propriétaires</strong> en même temps, avec vos dates exactes et le nombre de personnes.</li>
-        <li><strong>Inscrivez-vous aux alertes</strong> : les meilleures dernières minutes partent vite.</li>
+        <li><strong>Inscrivez-vous aux bons plans</strong> : les meilleures offres partent vite.</li>
       </ul>
       <p>
-        Sur LocaDirect, nos <Link href="/bons-plans">bons plans du dimanche</Link> regroupent chaque semaine les nouveaux
-        logements et les dates libérées à la dernière minute.
+        Sur LocaDirect, nos <Link href="/bons-plans">bons plans du dimanche</Link> présentent chaque semaine une sélection de logements en direct.
       </p>
 
       <h2 id="negocier">Négocier sans froisser le propriétaire</h2>
@@ -91,8 +90,8 @@ export default function Article() {
       </p>
 
       <div className={s.cta}>
-        <h2>Les dernières minutes, chaque dimanche</h2>
-        <p>Recevez chaque dimanche matin les logements libres de la semaine, en direct avec le propriétaire.</p>
+        <h2>Les bons plans, chaque dimanche</h2>
+        <p>Recevez chaque dimanche matin notre sélection de logements, en direct avec le propriétaire.</p>
         <Link href="/bons-plans" className={s.ctaButton}>
           Recevoir les bons plans
         </Link>

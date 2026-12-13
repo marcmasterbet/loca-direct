@@ -34,9 +34,9 @@ export default function BonsPlansCompact({ className = '' }: { className?: strin
     >
       <div className="flex flex-col gap-0.5">
         <h2 id={`${id}-t`} className="text-[15px] font-bold text-ink">
-          Les dernières minutes, avant tout le monde
+          Les bons plans, avant tout le monde
         </h2>
-        <p className="text-sm text-ink-soft">Chaque dimanche, les nouveaux logements et les dates qui se libèrent.</p>
+        <p className="text-sm text-ink-soft">Chaque dimanche, notre sélection de logements en direct, sans commission.</p>
       </div>
       {etat === 'ok' ? (
         <p role="status" className="text-sm font-semibold text-brand-strong">C’est noté : à dimanche !</p>

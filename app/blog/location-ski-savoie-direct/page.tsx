@@ -124,7 +124,7 @@ export default function Article() {
 
       <div className={s.cta}>
         <h2>Les bons plans ski, chaque dimanche</h2>
-        <p>Les nouveaux logements et les dernières minutes à la montagne, directement dans votre boîte e-mail.</p>
+        <p>Chaque dimanche, notre sélection de logements en direct, dans votre boîte e-mail.</p>
         <Link href="/bons-plans" className={s.ctaButton}>
           Recevoir les bons plans
         </Link>

@@ -35,7 +35,7 @@ export default function InscriptionBonsPlans({ ville, sombre = false }: { ville?
         Recevez les bons plans
       </h2>
       <p className={`max-w-[56ch] text-base leading-relaxed ${texte}`}>
-        Chaque dimanche matin, les nouveaux logements et les dernières minutes, en direct avec le propriétaire.
+        Chaque dimanche matin, notre sélection de logements en direct avec le propriétaire, sans commission.
       </p>
       {etat === 'ok' ? (
         <p role="status" className="rounded-[14px] bg-brand-soft px-4 py-3 text-base font-semibold text-brand-strong">{message}</p>
