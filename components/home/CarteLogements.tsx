@@ -1,5 +1,6 @@
 'use client'
 
+import BonsPlansCompact from '@/components/site/BonsPlansCompact'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Map as MapLibreMap, Marker } from 'maplibre-gl'
 import Supercluster from 'supercluster'
@@ -370,6 +371,9 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
           <span className="hidden sm:inline">{pleinEcran ? 'Fermer la carte' : 'Agrandir la carte'}</span>
         </button>
       </div>
+
+      {/* Inscription aux bons plans, en haut à gauche de la carte (grands écrans) */}
+      {!pleinEcran && <BonsPlansCompact className="absolute left-6 top-6 z-10 hidden lg:flex" />}
 
       <p className="pointer-events-none absolute bottom-2 left-3 z-10 max-w-[60%] rounded-lg bg-white px-2 py-1 text-xs text-ink-soft">
         Logements placés au centre de leur commune
