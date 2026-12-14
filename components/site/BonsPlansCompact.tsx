@@ -30,7 +30,7 @@ export default function BonsPlansCompact({ className = '' }: { className?: strin
   return (
     <section
       aria-labelledby={`${id}-t`}
-      className={`pointer-events-auto w-[340px] flex-col gap-2 rounded-[16px] bg-white p-3 shadow-[0_0_0_1px_#e4e3ee,0_4px_16px_rgba(23,22,42,0.08)] ${className}`}
+      className={`pointer-events-auto max-w-[340px] flex-col gap-2 rounded-[16px] bg-white p-3 shadow-[0_0_0_1px_#e4e3ee,0_4px_16px_rgba(23,22,42,0.08)] ${className}`}
     >
       <div className="flex flex-col gap-0.5">
         <h2 id={`${id}-t`} className="text-[15px] font-bold text-ink">

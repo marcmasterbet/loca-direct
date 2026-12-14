@@ -1,3 +1,4 @@
+import BonsPlansCompact from '@/components/site/BonsPlansCompact'
 import { prixNuitValide } from '@/lib/prix'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -104,6 +105,10 @@ export default async function Accueil() {
 
         <div className="relative h-[78svh] min-h-[460px] lg:absolute lg:inset-0 lg:h-auto lg:min-h-0">
           <CarteLogements points={points} />
+        </div>
+        {/* Sur téléphone, la carte est trop étroite : l'inscription se place juste sous elle */}
+        <div className="px-4 py-4 lg:hidden">
+          <BonsPlansCompact className="flex w-full" />
         </div>
       </section>
 
