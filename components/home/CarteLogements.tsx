@@ -218,6 +218,8 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
               const avant = map.getFilter(couche.id)
               const dedans = ['within', { type: 'Feature', properties: {}, geometry: france.geometry }]
               try {
+                // Noms en français (« Lyon », « Corse »), sinon le nom local
+                map.setLayoutProperty(couche.id, 'text-field', ['coalesce', ['get', 'name:fr'], ['get', 'name']])
                 map.setFilter(couche.id, (avant ? ['all', avant, dedans] : dedans) as FilterSpecification)
               } catch {
                 /* une couche refuse le filtre : on la laisse telle quelle */
