@@ -108,7 +108,7 @@ export default async function Accueil() {
         </div>
         {/* Sur téléphone, la carte est trop étroite : l'inscription se place juste sous elle */}
         <div className="px-4 py-4 lg:hidden">
-          <BonsPlansCompact className="flex w-full" />
+          <BonsPlansCompact className="flex w-full max-w-none" />
         </div>
       </section>
 
