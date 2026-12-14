@@ -35,7 +35,7 @@ export async function POST(req: Request) {
     }
 
     const { subject, html } = emailBienvenueNewsletter(`${SITE}/logements`, `${SITE}/api/newsletter/desinscrire?j=${jeton}`)
-    await resend.emails.send({
+    const { data: envoi, error: erreurEnvoi } = await resend.emails.send({
       from: EXPEDITEUR,
       replyTo: REPONDRE_A,
       to: email,
@@ -46,6 +46,10 @@ export async function POST(req: Request) {
         'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
       },
     })
+    // Trace de l'e-mail de bienvenue : identifiant Resend, ou l'erreur exacte
+    const trace = erreurEnvoi ? `erreur : ${erreurEnvoi.name} ${erreurEnvoi.message}`.slice(0, 300) : `envoyé : ${envoi?.id ?? '?'}`
+    if (erreurEnvoi) console.error('Newsletter, e-mail de bienvenue :', erreurEnvoi)
+    await supabase.from('newsletter').update({ email_bienvenue: trace }).eq('email', email)
     return NextResponse.json({ success: true })
   } catch (e) {
     console.error('Newsletter :', e)

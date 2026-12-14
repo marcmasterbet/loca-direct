@@ -10,3 +10,4 @@ create table if not exists newsletter_envois (
   created_at timestamptz not null default now()
 );
 alter table newsletter_envois enable row level security;
+alter table newsletter add column if not exists email_bienvenue text;
