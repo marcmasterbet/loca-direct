@@ -1,3 +1,4 @@
+import BandeauBonsPlans from '@/components/site/BandeauBonsPlans'
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import type { Viewport } from "next";
@@ -75,6 +76,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#contenu" className="lien-evitement">
           Aller au contenu
         </a>
+        <BandeauBonsPlans />
         <div className="flex-1">{children}</div>
 
         <SiteFooter />
