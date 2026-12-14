@@ -1,5 +1,6 @@
 'use client'
 
+import type { FilterSpecification } from 'maplibre-gl'
 import BonsPlansCompact from '@/components/site/BonsPlansCompact'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Map as MapLibreMap, Marker } from 'maplibre-gl'
@@ -206,6 +207,24 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
             'line-opacity': ['interpolate', ['linear'], ['zoom'], 8, 1, 10, 0],
           },
         }, premiersNoms)
+        // Noms de lieux : seulement ceux situés en France (continent et Corse)
+        fetch(CONTOUR_FRANCE)
+          .then(r => r.json())
+          .then((geo: { features: { properties: { role: string }; geometry: GeoJSON.MultiPolygon }[] }) => {
+            const france = geo.features.find(f => f.properties.role === 'france')
+            if (!france) return
+            for (const couche of map.getStyle().layers ?? []) {
+              if (couche.type !== 'symbol' || (couche as { 'source-layer'?: string })['source-layer'] !== 'place') continue
+              const avant = map.getFilter(couche.id)
+              const dedans = ['within', { type: 'Feature', properties: {}, geometry: france.geometry }]
+              try {
+                map.setFilter(couche.id, (avant ? ['all', avant, dedans] : dedans) as FilterSpecification)
+              } catch {
+                /* une couche refuse le filtre : on la laisse telle quelle */
+              }
+            }
+          })
+          .catch(() => {})
         setPrete(true)
       })
       carte.current = map
