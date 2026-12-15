@@ -1,0 +1,27 @@
+# Après chaque mise en ligne réussie : signale à Bing (IndexNow) les pages du site
+# hors annonces et fiches (blog, pages régions, bons plans…), déjà signalées une par une à leur validation.
+name: IndexNow
+on: deployment_status
+jobs:
+  signaler:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer les pages du sitemap
+        run: |
+          sleep 30
+          curl -s https://www.loca-direct.fr/sitemap.xml \
+            | grep -o '<loc>[^<]*</loc>' | sed 's/<\/*loc>//g' \
+            | grep -v -E '/vitrine/|/prestataires/[0-9a-f]{8}-' > urls.txt
+          echo "$(wc -l < urls.txt) pages"
+          python3 - <<'PY'
+          import json
+          urls = [u.strip() for u in open('urls.txt') if u.strip()]
+          json.dump({"host": "www.loca-direct.fr", "key": "f56fd333c38c59fa5d7759e3a2c8a5ab",
+                     "keyLocation": "https://www.loca-direct.fr/f56fd333c38c59fa5d7759e3a2c8a5ab.txt",
+                     "urlList": urls}, open('corps.json', 'w'))
+          PY
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @corps.json)
+          echo "Réponse IndexNow : $code"
+          [ "$code" = "200" ] || [ "$code" = "202" ]
