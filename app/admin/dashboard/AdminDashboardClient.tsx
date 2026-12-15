@@ -815,7 +815,7 @@ function AbonnesBonsPlans() {
         {erreur
           ? 'Abonnés aux bons plans : la table newsletter n’est pas prête dans Supabase.'
           : infos
-            ? <><strong className="text-ink tabular-nums">{infos.abonnes.toLocaleString('fr-FR')}</strong> abonnés aux bons plans{infos.enAttente ? ` · ${infos.enAttente} en attente de confirmation` : ''}</>
+            ? <><strong className="text-ink tabular-nums">{infos.abonnes.toLocaleString('fr-FR')}</strong> abonné{infos.abonnes > 1 ? 's' : ''} aux bons plans</>
             : 'Abonnés aux bons plans…'}
       </p>
       <Link href="/admin/bons-plans" className="flex min-h-[44px] items-center rounded-[12px] bg-brand px-3 font-semibold text-white no-underline hover:bg-brand-strong">
