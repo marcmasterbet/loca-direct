@@ -11,7 +11,7 @@ const mail = <a href="mailto:contact@seokraft.fr">contact@seokraft.fr</a>
 
 export default function ConfidentialitePage() {
   return (
-    <PageLegale titre="Politique de confidentialité" maj="27 novembre 2026">
+    <PageLegale titre="Politique de confidentialité" maj="16 décembre 2026">
       <p>
         Cette page explique quelles données personnelles LocaDirect utilise, pourquoi, et comment vous gardez la main
         dessus. Nous ne vendons aucune donnée et n’affichons aucune publicité.
@@ -49,18 +49,13 @@ export default function ConfidentialitePage() {
           </tr>
           <tr>
             <td>Fiche prestataire&nbsp;: nom, SIRET, adresse du siège, téléphone, WhatsApp</td>
-            <td>Vérifier l’activité et permettre aux propriétaires de vous contacter</td>
+            <td>Relire la fiche avant sa publication et permettre aux propriétaires de vous contacter</td>
             <td>Exécution du service</td>
           </tr>
           <tr>
             <td>Favoris et alertes par ville</td>
             <td>Garder vos logements préférés, vous prévenir des nouvelles annonces</td>
             <td>Exécution du service</td>
-          </tr>
-          <tr>
-            <td>E-mail d’inscription à la lettre d’information</td>
-            <td>Vous envoyer les nouveautés du site</td>
-            <td>Consentement</td>
           </tr>
           <tr>
             <td>Mesure d’audience (Google Analytics)</td>
@@ -80,8 +75,8 @@ export default function ConfidentialitePage() {
         Les annonces et les fiches de l’annuaire sont publiques. Les numéros de téléphone et de WhatsApp ne sont jamais
         écrits dans les pages&nbsp;: un visiteur vous écrit en touchant le bouton WhatsApp, et votre numéro
         (propriétaire ou prestataire) s’affiche seulement quand un visiteur le demande, pour vous appeler ou vous envoyer
-        un SMS. Le SIRET, l’adresse du siège et votre e-mail ne sont jamais
-        affichés.
+        un SMS. Le propriétaire peut aussi choisir que son numéro ne s’affiche jamais&nbsp;: le premier contact se fait
+        alors uniquement par message WhatsApp. Le SIRET, l’adresse du siège et votre e-mail ne sont jamais affichés.
       </p>
       <p>
         LocaDirect ne vend, ne loue et ne transmet vos coordonnées à aucun tiers à des fins commerciales. Si un
@@ -93,7 +88,7 @@ export default function ConfidentialitePage() {
       <h2>Combien de temps</h2>
       <ul>
         <li>Compte, annonces et fiches&nbsp;: tant que le compte existe. Ils sont effacés quand vous supprimez une annonce ou demandez la suppression du compte.</li>
-        <li>Lettre d’information&nbsp;: jusqu’à votre désinscription.</li>
+        <li>Bons plans (lettre d’information)&nbsp;: jusqu’à votre désinscription.</li>
         <li>Mesure d’audience&nbsp;: 14 mois maximum chez Google.</li>
         <li>Journaux techniques&nbsp;: 12 mois maximum.</li>
       </ul>

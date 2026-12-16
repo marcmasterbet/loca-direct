@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CGUPage() {
   return (
-    <PageLegale titre="Conditions générales d’utilisation" maj="30 novembre 2026">
+    <PageLegale titre="Conditions générales d’utilisation" maj="16 décembre 2026">
       <p>
         Ces conditions s’appliquent à toute personne qui utilise loca-direct.fr (LocaDirect), édité par Marc Bretzner,
         entrepreneur individuel (voir les <a href="/mentions-legales">mentions légales</a>). En utilisant le site, vous
@@ -51,8 +51,8 @@ export default function CGUPage() {
 
       <h2>4. Annuaire des prestataires</h2>
       <p>
-        Le prestataire fournit un numéro SIRET valide et des informations exactes sur son activité. LocaDirect vérifie
-        chaque fiche avant sa publication. Cette vérification n’est ni une certification, ni une garantie de la qualité
+        Le prestataire fournit un numéro SIRET valide et des informations exactes sur son activité. LocaDirect relit
+        chaque fiche avant sa publication. Cette relecture n’est ni une certification, ni une garantie de la qualité
         des prestations&nbsp;: demandez toujours un devis écrit et une attestation d’assurance.
       </p>
 

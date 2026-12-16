@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function MentionsLegalesPage() {
   return (
-    <PageLegale titre="Mentions légales" maj="27 novembre 2026">
+    <PageLegale titre="Mentions légales" maj="16 décembre 2026">
       <h2>Éditeur du site</h2>
       <p>
         Le site loca-direct.fr (LocaDirect) est édité par <strong>Marc Bretzner</strong>, entrepreneur individuel (EI).
@@ -26,7 +26,7 @@ export default function MentionsLegalesPage() {
 
       <h2>Hébergement</h2>
       <p>
-        Le site est hébergé par <strong>Vercel Inc.</strong>, 340 S Lemon Ave #4133, Walnut, CA&nbsp;91789, États-Unis
+        Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA&nbsp;91723, États-Unis
         (vercel.com).
       </p>
       <p>
