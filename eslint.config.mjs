@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Fichiers tiers copiés tels quels (carte)
+    "public/**",
   ]),
 ]);
 

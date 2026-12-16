@@ -8,7 +8,6 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY!
 )
 
-const ADMIN_EMAIL = 'marc.masterbet@gmail.com'
 
 export async function POST(req: Request) {
   try {
