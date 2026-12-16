@@ -87,9 +87,9 @@ export default function CGUPage() {
         lorsqu’il constate qu’une annonce est publiée par un professionnel.
       </p>
       <p>
-        À compter du 1er janvier 2027, la publication d’annonces par un professionnel est réservée aux professionnels
-        inscrits à l’annuaire des prestataires. L’inscription à l’annuaire devient payante à cette date pour les nouveaux
-        professionnels&nbsp;; le prix et les conditions sont indiqués avant toute souscription. La publication reste
+        À une date annoncée sur le site au moins 30 jours à l’avance, la publication d’annonces par un professionnel sera
+        réservée aux professionnels inscrits à l’annuaire des prestataires, et l’inscription à l’annuaire deviendra payante
+        pour les nouveaux professionnels&nbsp;; le prix et les conditions sont indiqués avant toute souscription. La publication reste
         gratuite pour les particuliers.
       </p>
 

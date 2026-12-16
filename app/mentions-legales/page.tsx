@@ -21,13 +21,16 @@ export default function MentionsLegalesPage() {
         <li>
           E-mail&nbsp;: <a href="mailto:contact@seokraft.fr">contact@seokraft.fr</a>
         </li>
+        <li>
+          Téléphone&nbsp;: <a href="tel:+33672209153">06&nbsp;72&nbsp;20&nbsp;91&nbsp;53</a>
+        </li>
       </ul>
       <p>Directeur de la publication&nbsp;: Marc Bretzner.</p>
 
       <h2>Hébergement</h2>
       <p>
         Le site est hébergé par <strong>Vercel Inc.</strong>, 440 N Barranca Ave #4133, Covina, CA&nbsp;91723, États-Unis
-        (vercel.com).
+        (contact&nbsp;: <a href="https://vercel.com/contact">vercel.com/contact</a>).
       </p>
       <p>
         Les données des comptes et des annonces sont stockées par <strong>Supabase Inc.</strong>, dans un centre de
