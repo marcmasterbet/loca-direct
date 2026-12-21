@@ -1,3 +1,4 @@
+import { regionDeLAnnonce } from '@/lib/departements'
 import { NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { Resend } from 'resend'
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
         description_longue: data.description_longue,
         type_logement: data.type_logement,
         pays: data.pays || 'France',
-        region: data.region || null,
+        region: regionDeLAnnonce(data),
         ville: data.ville,
         code_postal: data.code_postal,
         quartier: data.quartier,

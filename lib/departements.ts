@@ -132,3 +132,12 @@ export function departementDuCodePostal(cp: string | null | undefined): Departem
   return PAR_CODE.get(c.slice(0, 2))
 }
 
+
+/** Région d'une annonce : celle choisie, sinon déduite du code postal (France seulement) */
+export function regionDeLAnnonce(data: Record<string, unknown>): string | null {
+  const choisie = typeof data.region === 'string' ? data.region.trim() : ''
+  if (choisie) return choisie
+  const pays = typeof data.pays === 'string' ? data.pays.trim().toLowerCase() : 'france'
+  if (pays && pays !== 'france') return null
+  return departementDuCodePostal(typeof data.code_postal === 'string' ? data.code_postal : null)?.region ?? null
+}
