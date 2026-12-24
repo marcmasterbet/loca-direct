@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function CGUPage() {
   return (
-    <PageLegale titre="Conditions générales d’utilisation" maj="19 décembre 2026">
+    <PageLegale titre="Conditions générales d’utilisation" maj="24 décembre 2026">
       <p>
         Ces conditions s’appliquent à toute personne qui utilise loca-direct.fr (LocaDirect), édité par Marc Bretzner,
         entrepreneur individuel (voir les <a href="/mentions-legales">mentions légales</a>). En utilisant le site, vous
@@ -94,8 +94,8 @@ export default function CGUPage() {
       <p>
         À une date annoncée sur le site au moins 30 jours à l’avance, la publication d’annonces par un professionnel sera
         réservée aux professionnels inscrits à l’annuaire des prestataires, et l’inscription à l’annuaire deviendra payante
-        pour les nouveaux professionnels&nbsp;; le prix et les conditions sont indiqués avant toute souscription. La publication reste
-        gratuite pour les particuliers.
+        pour les nouveaux professionnels&nbsp;; le prix et les conditions sont indiqués avant toute souscription. Aujourd’hui, la publication
+        est gratuite pour les particuliers.
       </p>
 
       <h2>Démarchage entre utilisateurs</h2>
