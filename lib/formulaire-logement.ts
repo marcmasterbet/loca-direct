@@ -33,6 +33,10 @@ export type DonneesLogement = {
   est_professionnel: boolean
   masquer_telephone: boolean
   frais_sur_place: string
+  prix_a_partir: boolean
+  personnes_incluses: string
+  prix_personne_sup: string
+  frais_menage: string
   frais_sur_place_unite: 'nuit' | 'personne'
   whatsapp: string
   site_web: string
@@ -78,6 +82,10 @@ export const LOGEMENT_VIDE: DonneesLogement = {
   est_professionnel: false,
   masquer_telephone: false,
   frais_sur_place: '',
+  prix_a_partir: false,
+  personnes_incluses: '',
+  prix_personne_sup: '',
+  frais_menage: '',
   frais_sur_place_unite: 'personne',
   whatsapp: '',
   site_web: '',
@@ -129,6 +137,10 @@ export function depuisVitrine(v: Record<string, unknown>): DonneesLogement {
     est_professionnel: !!v.est_professionnel,
     masquer_telephone: !!v.masquer_telephone,
     frais_sur_place: v.frais_sur_place ? String(v.frais_sur_place) : '',
+    prix_a_partir: !!v.prix_a_partir,
+    personnes_incluses: v.personnes_incluses ? String(v.personnes_incluses) : '',
+    prix_personne_sup: v.prix_personne_sup ? String(v.prix_personne_sup) : '',
+    frais_menage: v.frais_menage ? String(v.frais_menage) : '',
     frais_sur_place_unite: v.frais_sur_place_unite === 'nuit' ? 'nuit' : 'personne',
     whatsapp: texte(v.whatsapp),
     site_web: texte(v.site_web),

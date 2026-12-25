@@ -472,6 +472,46 @@ function EtapePrix({ d, maj, erreurs }: PropsEtape) {
         <Champ label="Prix par mois (€, facultatif)" type="number" inputMode="decimal" value={d.prix_mois} onChange={v => maj('prix_mois', v)} />
         <Champ label="Caution (€, facultatif)" type="number" inputMode="decimal" value={d.caution} onChange={v => maj('caution', v)} />
       </Grille>
+      <Case
+        label="Afficher « À partir de » devant le prix (votre prix varie selon les dates)"
+        checked={d.prix_a_partir}
+        onChange={v => maj('prix_a_partir', v)}
+      />
+      <div className="flex flex-col gap-3">
+        <Grille>
+          <Champ
+            label="Le prix de la nuit comprend (voyageurs, facultatif)"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            value={d.personnes_incluses}
+            onChange={v => maj('personnes_incluses', v)}
+            placeholder="3"
+          />
+          <Champ
+            label="Par voyageur en plus, par nuit (€, facultatif)"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="0.01"
+            value={d.prix_personne_sup}
+            onChange={v => maj('prix_personne_sup', v)}
+          />
+          <Champ
+            label="Frais de ménage par séjour (€, facultatif)"
+            type="number"
+            inputMode="decimal"
+            min={0}
+            step="0.01"
+            value={d.frais_menage}
+            onChange={v => maj('frais_menage', v)}
+          />
+        </Grille>
+        <p className="text-sm text-muted">
+          Exemple : 90 € la nuit pour 3 voyageurs, puis 22 € par nuit pour chaque voyageur en plus, et 35 € de ménage par
+          séjour. Ces montants s’affichent sous le prix de l’annonce.
+        </p>
+      </div>
       <div className="flex flex-col gap-3">
         <Grille>
           <Champ

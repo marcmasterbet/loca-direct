@@ -4,6 +4,18 @@ import { lireVideo, lireVisite3d } from './medias'
 export function champsMedias(data: Record<string, unknown>): Record<string, string | number | boolean | null> {
   const out: Record<string, string | number | boolean | null> = {}
   // Montant à payer sur place (taxe de séjour, frais…), par nuit ou par personne et par nuit
+  // Détail du prix : « à partir de », voyageurs inclus, voyageur en plus, ménage par séjour
+  const montant = (v: unknown) => {
+    const n = Number(String(v ?? '').replace(',', '.'))
+    return n > 0 && n < 10000 ? Math.round(n * 100) / 100 : null
+  }
+  if (typeof data.prix_a_partir === 'boolean') out.prix_a_partir = data.prix_a_partir
+  if ('personnes_incluses' in data) {
+    const n = parseInt(String(data.personnes_incluses ?? ''), 10)
+    out.personnes_incluses = n > 0 && n < 100 ? n : null
+  }
+  if ('prix_personne_sup' in data) out.prix_personne_sup = montant(data.prix_personne_sup)
+  if ('frais_menage' in data) out.frais_menage = montant(data.frais_menage)
   if ('frais_sur_place' in data) {
     const n = Number(String(data.frais_sur_place ?? '').replace(',', '.'))
     out.frais_sur_place = n > 0 && n < 1000 ? Math.round(n * 100) / 100 : null

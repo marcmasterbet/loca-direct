@@ -69,7 +69,9 @@ type Props = {
 
 function euros(v: unknown) {
   const n = Number(v)
-  return Number.isFinite(n) && n > 0 ? `${Math.round(n)}\u00a0€` : null
+  if (!Number.isFinite(n) || n <= 0) return null
+  const arrondi = Math.round(n * 100) / 100
+  return `${arrondi.toLocaleString('fr-FR', { minimumFractionDigits: arrondi % 1 ? 2 : 0, maximumFractionDigits: 2 })}\u00a0€`
 }
 
 function texte(v: unknown) {
@@ -133,13 +135,28 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
       <div className="flex items-end justify-between gap-3">
         {prix ? (
           <p className="text-base text-ink-soft">
+            {vitrine.prix_a_partir && <span className="block text-sm font-semibold">À partir de</span>}
             <strong className="text-[32px] font-bold tracking-[-0.03em] text-ink">{prix}</strong> la nuit
+            {Number(vitrine.personnes_incluses) > 0 && (
+              <> pour {Number(vitrine.personnes_incluses) === 1 ? '1 voyageur' : `1 à ${Number(vitrine.personnes_incluses)} voyageurs`}</>
+            )}
           </p>
         ) : (
           <p className="text-base font-semibold text-ink">Prix : me contacter</p>
         )}
         <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${statut.classe}`}>{statut.label}</span>
       </div>
+      {(euros(vitrine.prix_personne_sup) || euros(vitrine.frais_menage)) && (
+        <ul className="flex flex-col gap-1 text-sm text-ink-soft">
+          {euros(vitrine.prix_personne_sup) && (
+            <li>
+              + {euros(vitrine.prix_personne_sup)} par nuit et par voyageur en plus
+              {Number(vitrine.personnes_incluses) > 0 ? ` (dès le ${Number(vitrine.personnes_incluses) + 1}ᵉ voyageur)` : ''}
+            </li>
+          )}
+          {euros(vitrine.frais_menage) && <li>+ {euros(vitrine.frais_menage)} de ménage par séjour</li>}
+        </ul>
+      )}
       {Number(vitrine.frais_sur_place) > 0 && (
         <p className="rounded-xl bg-brand-soft px-3.5 py-2.5 text-sm font-semibold text-brand-strong">
           +&nbsp;
@@ -478,6 +495,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
         <p className="text-sm text-ink-soft">
           {prix ? (
             <>
+              {vitrine.prix_a_partir && 'Dès '}
               <strong className="text-xl font-bold text-ink">{prix}</strong> la nuit
             </>
           ) : (
