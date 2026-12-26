@@ -62,7 +62,15 @@ export default function SiteFooter() {
           </nav>
         </div>
         <BonsPlansPied />
-        <p className="text-sm text-muted">© {new Date().getFullYear()} LocaDirect</p>
+        <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted">
+          <span>© {new Date().getFullYear()} LocaDirect</span>
+          <span>
+            Site réalisé par{' '}
+            <a href="https://seokraft.fr" className="font-semibold text-ink-soft underline-offset-2 hover:underline">
+              Seokraft
+            </a>
+          </span>
+        </p>
       </div>
     </footer>
   )
