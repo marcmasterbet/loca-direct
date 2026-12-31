@@ -25,7 +25,7 @@ async function donnees(regionSlug: string, villeSlug: string) {
   if (!region) return null
   const { data } = await supabase
     .from('vitrines')
-    .select('id, titre, ville, pays, region, code_postal, type_logement, prix_nuit, capacite, nb_chambres, statut, photos, equipements, created_at')
+    .select('id, titre, ville, pays, region, code_postal, type_logement, prix_nuit, prix_a_partir, capacite, nb_chambres, statut, photos, equipements, created_at')
     .in('statut', STATUTS_VISIBLES)
     .eq('region', region)
     .order('created_at', { ascending: false })

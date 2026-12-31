@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { prixNuitValide } from '@/lib/prix'
 import { useSearchParams } from 'next/navigation'
 import ListingCard from '@/components/listing/ListingCard'
 import { REGIONS_METRO } from '@/lib/france'
@@ -13,6 +14,7 @@ export type Logement = {
   region?: string | null
   type_logement: string | null
   prix_nuit: number | null
+  prix_a_partir?: boolean | null
   capacite?: number | string | null
   nb_chambres?: number | null
   statut: string
@@ -84,8 +86,12 @@ export default function LogementsClient({ logements, chemin = '/logements', regi
     const dispo = (v: Logement) => (v.statut === 'active' ? 0 : 1)
     return liste.sort((a, b) => {
       if (dispo(a) !== dispo(b)) return dispo(a) - dispo(b)
-      if (tri === 'prix_bas') return (a.prix_nuit ?? Infinity) - (b.prix_nuit ?? Infinity)
-      if (tri === 'prix_haut') return (b.prix_nuit ?? -1) - (a.prix_nuit ?? -1)
+      if (tri === 'prix_bas' || tri === 'prix_haut') {
+        // « Prix : me contacter » (moins de 10 €) toujours à la fin
+        const pa = prixNuitValide(a.prix_nuit), pb = prixNuitValide(b.prix_nuit)
+        if (pa === null || pb === null) return (pa === null ? 1 : 0) - (pb === null ? 1 : 0)
+        return tri === 'prix_bas' ? pa - pb : pb - pa
+      }
       return (b.created_at ?? '').localeCompare(a.created_at ?? '')
     })
   }, [logements, ville, region, type, chien, tri])

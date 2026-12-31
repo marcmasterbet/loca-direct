@@ -7,6 +7,7 @@ export type ListingCardData = {
   titre: string | null
   ville: string | null
   prix_nuit: number | null
+  prix_a_partir?: boolean | null
   photos?: string[] | null
   type_logement?: string | null
   statut?: string | null
@@ -58,6 +59,7 @@ export default function ListingCard({ v, badge, surFond = false, priorite = fals
         </div>
         {prixNuitValide(v.prix_nuit) ? (
           <span className="whitespace-nowrap text-base">
+            {v.prix_a_partir && <span className="text-muted">Dès&nbsp;</span>}
             <strong className="font-bold tabular-nums">{Math.round(prixNuitValide(v.prix_nuit)!)}&nbsp;€</strong>
             <span className="text-muted">&nbsp;/&nbsp;nuit</span>
           </span>

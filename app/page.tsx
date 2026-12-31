@@ -33,7 +33,7 @@ export default async function Accueil() {
 
   const { data } = await supabase
     .from('vitrines')
-    .select('id, titre, ville, code_postal, pays, prix_nuit, photos, type_logement, statut, equipements, created_at')
+    .select('id, titre, ville, code_postal, pays, prix_nuit, prix_a_partir, photos, type_logement, statut, equipements, created_at')
     .in('statut', ['active', 'deja_loue', 'bientot_dispo'])
     .order('created_at', { ascending: false })
 
