@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
     const data = await req.json()
 
-    if (!data.titre || !data.ville || !data.prix_nuit || !data.whatsapp) {
+    if (!data.titre || !data.ville || (!data.prix_nuit && !data.sans_prix) || !data.whatsapp) {
       return NextResponse.json({ error: 'Champs obligatoires manquants' }, { status: 400 })
     }
     if (!data.photos || data.photos.length === 0) {
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
         nb_chambres: parseInt(data.nb_chambres) || null,
         capacite: parseInt(data.capacite) || null,
         etage: data.etage ? parseInt(data.etage) : null,
-        prix_nuit: parseFloat(data.prix_nuit),
+        prix_nuit: data.sans_prix ? 0 : parseFloat(data.prix_nuit),
         prix_semaine: data.prix_semaine ? parseFloat(data.prix_semaine) : null,
         prix_mois: data.prix_mois ? parseFloat(data.prix_mois) : null,
         caution: data.caution ? parseFloat(data.caution) : null,
@@ -91,7 +91,7 @@ export async function POST(req: Request) {
         subject: `🏠 Nouvelle annonce à valider : ${String(vitrine.titre).replace(/[\r\n]/g, ' ').slice(0, 150)}`,
         html: gabarit(`
           <p style="margin:0 0 12px;font-size:22px;font-weight:700;">Nouvelle annonce à valider</p>
-          <p style="margin:0 0 16px;"><strong>${escapeHtml(vitrine.titre)}</strong><br>${escapeHtml(vitrine.ville)}${vitrine.region ? `, ${escapeHtml(vitrine.region)}` : ''} · ${escapeHtml(vitrine.pays || 'France')} · ${escapeHtml(vitrine.prix_nuit)}&nbsp;€/nuit · ${escapeHtml(vitrine.type_logement)}</p>
+          <p style="margin:0 0 16px;"><strong>${escapeHtml(vitrine.titre)}</strong><br>${escapeHtml(vitrine.ville)}${vitrine.region ? `, ${escapeHtml(vitrine.region)}` : ''} · ${escapeHtml(vitrine.pays || 'France')} · ${Number(vitrine.prix_nuit) > 0 ? `${escapeHtml(vitrine.prix_nuit)}&nbsp;€/nuit` : 'Prix : me contacter'} · ${escapeHtml(vitrine.type_logement)}</p>
           ${bouton('https://www.loca-direct.fr/admin/dashboard', 'Voir et valider l’annonce')}`),
       })
     } catch (e) {

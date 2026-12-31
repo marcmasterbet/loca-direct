@@ -18,7 +18,7 @@ export async function POST(req: Request) {
 
     const data = await req.json()
     if (!data.id) return NextResponse.json({ error: 'ID manquant' }, { status: 400 })
-    if (!data.titre || !data.ville || !data.prix_nuit || !data.whatsapp) {
+    if (!data.titre || !data.ville || (!data.prix_nuit && !data.sans_prix) || !data.whatsapp) {
       return NextResponse.json({ error: 'Champs obligatoires manquants' }, { status: 400 })
     }
 
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
         nb_chambres: parseInt(data.nb_chambres) || null,
         capacite: parseInt(data.capacite) || null,
         etage: data.etage ? parseInt(data.etage) : null,
-        prix_nuit: parseFloat(data.prix_nuit),
+        prix_nuit: data.sans_prix ? 0 : parseFloat(data.prix_nuit),
         prix_semaine: data.prix_semaine ? parseFloat(data.prix_semaine) : null,
         prix_mois: data.prix_mois ? parseFloat(data.prix_mois) : null,
         caution: data.caution ? parseFloat(data.caution) : null,

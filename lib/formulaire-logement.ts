@@ -34,6 +34,8 @@ export type DonneesLogement = {
   masquer_telephone: boolean
   frais_sur_place: string
   prix_a_partir: boolean
+  /** Case du formulaire seulement : enregistrée comme prix_nuit = 0 (« Prix : me contacter ») */
+  sans_prix: boolean
   personnes_incluses: string
   prix_personne_sup: string
   frais_menage: string
@@ -83,6 +85,7 @@ export const LOGEMENT_VIDE: DonneesLogement = {
   masquer_telephone: false,
   frais_sur_place: '',
   prix_a_partir: false,
+  sans_prix: false,
   personnes_incluses: '',
   prix_personne_sup: '',
   frais_menage: '',
@@ -120,7 +123,9 @@ export function depuisVitrine(v: Record<string, unknown>): DonneesLogement {
     etage: texte(v.etage),
     description_courte: texte(v.description_courte),
     description_longue: texte(v.description_longue),
-    prix_nuit: texte(v.prix_nuit),
+    // Seules les annonces enregistrées à 0 € avec la case cochent la case ; les autres restent telles quelles
+    prix_nuit: v.prix_nuit !== null && v.prix_nuit !== undefined && Number(v.prix_nuit) === 0 ? '' : texte(v.prix_nuit),
+    sans_prix: v.prix_nuit !== null && v.prix_nuit !== undefined && Number(v.prix_nuit) === 0,
     prix_semaine: texte(v.prix_semaine),
     prix_mois: texte(v.prix_mois),
     caution: texte(v.caution),

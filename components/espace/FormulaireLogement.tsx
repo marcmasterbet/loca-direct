@@ -168,6 +168,7 @@ function verifier(d: DonneesLogement, champs: (keyof DonneesLogement)[], requis:
   const e: Erreurs = {}
   for (const c of champs) {
     if (!requis.includes(c)) continue
+    if (c === 'prix_nuit' && d.sans_prix) continue
     const v = d[c]
     const vide = Array.isArray(v) ? v.length === 0 : typeof v === 'string' ? !v.trim() : false
     if (vide) e[c] = MESSAGES[c]
@@ -182,7 +183,7 @@ function verifier(d: DonneesLogement, champs: (keyof DonneesLogement)[], requis:
   if (champs.includes('visite_3d_url') && d.visite_3d_url.trim() && !lireVisite3d(d.visite_3d_url)) {
     e.visite_3d_url = `Ce lien n’est pas reconnu. Collez le lien de partage ${SERVICES_VISITE}.`
   }
-  if (champs.includes('prix_nuit') && d.prix_nuit && !(Number(d.prix_nuit) > 0)) {
+  if (champs.includes('prix_nuit') && !d.sans_prix && d.prix_nuit && !(Number(d.prix_nuit) > 0)) {
     e.prix_nuit = 'Le prix doit être supérieur à 0.'
   }
   return e
@@ -466,17 +467,24 @@ function EtapeDescription({ d, maj }: PropsEtape) {
 function EtapePrix({ d, maj, erreurs }: PropsEtape) {
   return (
     <>
+      <Case
+        label="Ne pas afficher de prix (Prix : me contacter)"
+        checked={d.sans_prix}
+        onChange={v => maj('sans_prix', v)}
+      />
       <Grille>
-        <Champ label="Prix par nuit (€)" type="number" inputMode="decimal" min={1} value={d.prix_nuit} onChange={v => maj('prix_nuit', v)} erreur={erreurs.prix_nuit} />
+        {!d.sans_prix && (
+          <Champ label="Prix par nuit (€)" type="number" inputMode="decimal" min={1} value={d.prix_nuit} onChange={v => maj('prix_nuit', v)} erreur={erreurs.prix_nuit} />
+        )}
         <Champ label="Prix par semaine (€, facultatif)" type="number" inputMode="decimal" value={d.prix_semaine} onChange={v => maj('prix_semaine', v)} />
         <Champ label="Prix par mois (€, facultatif)" type="number" inputMode="decimal" value={d.prix_mois} onChange={v => maj('prix_mois', v)} />
         <Champ label="Caution (€, facultatif)" type="number" inputMode="decimal" value={d.caution} onChange={v => maj('caution', v)} />
       </Grille>
-      <Case
+      {!d.sans_prix && <Case
         label="Afficher « À partir de » devant le prix (votre prix varie selon les dates)"
         checked={d.prix_a_partir}
         onChange={v => maj('prix_a_partir', v)}
-      />
+      />}
       <div className="flex flex-col gap-3">
         <Grille>
           <Champ
@@ -643,7 +651,7 @@ function Recapitulatif({ d, onModifier }: { d: DonneesLogement; onModifier: (i: 
     { etape: 0, label: 'Titre', valeur: d.titre },
     { etape: 0, label: 'Logement', valeur: [d.type_logement, d.surface && `${d.surface} m²`, d.capacite && `${d.capacite} pers.`].filter(Boolean).join(' · ') },
     { etape: 1, label: 'Adresse', valeur: [d.ville, d.code_postal, d.region, d.pays !== 'France' && d.pays].filter(Boolean).join(', ') },
-    { etape: 3, label: 'Prix', valeur: d.prix_nuit ? `${d.prix_nuit} € la nuit` : '' },
+    { etape: 3, label: 'Prix', valeur: d.sans_prix ? 'Prix : me contacter' : d.prix_nuit ? `${d.prix_nuit} € la nuit` : '' },
     { etape: 4, label: 'Équipements', valeur: d.equipements.length ? `${d.equipements.length} coché${d.equipements.length > 1 ? 's' : ''}` : 'Aucun' },
     { etape: 5, label: 'Photos', valeur: `${d.photos.length}` },
     { etape: 6, label: 'WhatsApp', valeur: d.whatsapp },
