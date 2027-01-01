@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
       .single()
     // Le propriétaire peut demander que son numéro ne soit jamais affiché
     const numero = !data?.masquer_telephone && typeof data?.whatsapp === 'string' ? data.whatsapp.trim() : ''
-    if (numero) enregistrerEvenement(request.headers, 'logement', logement, 'telephone')
+    if (numero) await enregistrerEvenement(request.headers, 'logement', logement, 'telephone')
     return NextResponse.json({ telephone: numero || null }, { status: numero ? 200 : 404, headers: entetes })
   }
   const id = request.nextUrl.searchParams.get('prestataire')
@@ -32,6 +32,6 @@ export async function GET(request: NextRequest) {
     .eq('statut', 'active')
     .single()
   const telephone = typeof data?.telephone === 'string' ? data.telephone.trim() : ''
-  if (telephone) enregistrerEvenement(request.headers, 'prestataire', id, 'telephone')
+  if (telephone) await enregistrerEvenement(request.headers, 'prestataire', id, 'telephone')
   return NextResponse.json({ telephone: telephone || null }, { status: telephone ? 200 : 404, headers: entetes })
 }

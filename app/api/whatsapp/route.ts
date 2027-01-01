@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
       .single()
     const numero = numeroInternational(data?.whatsapp)
     if (!data || !numero) return NextResponse.redirect(`${SITE_URL}/vitrine/${encodeURIComponent(logement)}`, 302)
-    enregistrerEvenement(request.headers, 'logement', data.id, 'whatsapp')
+    await enregistrerEvenement(request.headers, 'logement', data.id, 'whatsapp')
     return versWhatsapp(
       numero,
       `Bonjour, je suis intéressé(e) par votre logement « ${data.titre} » vu sur LocaDirect : ${SITE_URL}/vitrine/${data.id}`
@@ -55,7 +55,7 @@ export async function GET(request: NextRequest) {
       .single()
     const numero = numeroInternational(data?.whatsapp)
     if (!data || !numero) return NextResponse.redirect(`${SITE_URL}/prestataires`, 302)
-    enregistrerEvenement(request.headers, 'prestataire', data.id, 'whatsapp')
+    await enregistrerEvenement(request.headers, 'prestataire', data.id, 'whatsapp')
     return versWhatsapp(
       numero,
       `Bonjour${data.prenom ? ` ${data.prenom}` : ''}, j'ai trouvé votre profil sur LocaDirect et je souhaite vous contacter.`
