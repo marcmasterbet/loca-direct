@@ -47,8 +47,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${jakarta.variable} h-full antialiased`}>
+    <html lang="fr" className={`${jakarta.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-white">
+        {/* Bandeau des bons plans déjà fermé : on le cache avant l'affichage, pour que la page ne bouge pas */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('ld_bandeau_bons_plans')==='1')document.documentElement.classList.add('sans-bandeau')}catch(e){}",
+          }}
+        />
         {/* Identité du site pour Google : les recherches « loca direct », « location direct.fr »… mènent ici */}
         <script
           type="application/ld+json"
