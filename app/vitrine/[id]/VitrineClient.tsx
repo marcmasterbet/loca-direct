@@ -135,6 +135,10 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
     ['Charges', vitrine.charges_incluses ? 'Incluses' : null],
     ['Taxe de séjour', vitrine.taxe_sejour ? 'En supplément, selon le nombre d’adultes' : null],
     ['Animaux', texte(regles.animaux)],
+    ['Chiens', chiensAccueil(vitrine)],
+    ['Supplément chien', Number(vitrine.chiens_supplement) > 0 ? `${euros(vitrine.chiens_supplement)} ${vitrine.chiens_supplement_unite === 'nuit' ? 'par nuit' : 'par séjour'}` : null],
+    ['Extérieur clos', vitrine.chiens_jardin_clos ? 'Oui, entièrement clos' : null],
+    ['Conditions pour le chien', texte(vitrine.chiens_conditions)],
     ['Enfants', texte(regles.enfants)],
     ['Fumeurs', texte(regles.fumeurs)],
     ['Fêtes', texte(regles.fetes)],
@@ -621,4 +625,13 @@ function BoutonPartager({ titre, id }: { titre: string; id: string }) {
       )}
     </div>
   )
+}
+
+/** « 2 chiens maximum, tous gabarits » : ce que le propriétaire a indiqué sur l'accueil des chiens */
+function chiensAccueil(v: { chiens_nombre?: number | null; chiens_taille?: string | null }): string | null {
+  const nombre = Number(v.chiens_nombre) > 0 ? `${v.chiens_nombre} chien${Number(v.chiens_nombre) > 1 ? 's' : ''} maximum` : null
+  const taille =
+    v.chiens_taille === 'petits' ? 'petits chiens seulement (moins de 10 kg)' : v.chiens_taille === 'grands' ? 'grands chiens bienvenus' : v.chiens_taille === 'tous' ? 'tous les gabarits' : null
+  const t = [nombre, taille].filter(Boolean).join(', ')
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : null
 }

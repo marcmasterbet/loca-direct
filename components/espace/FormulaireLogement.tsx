@@ -600,6 +600,13 @@ function EtapePrix({ d, maj, erreurs }: PropsEtape) {
   )
 }
 
+/** Gabarit de chien : valeur enregistrée, texte affiché */
+export const TAILLES_CHIEN: [string, string][] = [
+  ['petits', 'Petits chiens seulement (moins de 10 kg)'],
+  ['tous', 'Tous les gabarits'],
+  ['grands', 'Grands chiens bienvenus'],
+]
+
 function EtapeEquipements({ d, maj }: PropsEtape) {
   const basculer = (id: string, oui: boolean) =>
     maj('equipements', oui ? [...d.equipements.filter(e => e !== id), id] : d.equipements.filter(e => e !== id))
@@ -615,6 +622,47 @@ function EtapeEquipements({ d, maj }: PropsEtape) {
           </div>
           {g.groupe === 'Animaux' && (
             <p className="text-sm text-muted">« Chiens de plus de 10 kg » fait apparaître votre logement dans la rubrique Chien accepté, très recherchée.</p>
+          )}
+          {g.groupe === 'Animaux' && (d.equipements.includes('animaux') || d.equipements.includes('chien_10kg')) && (
+            <div className="mt-2 flex flex-col gap-3 rounded-[18px] bg-dog-soft p-4 sm:p-5">
+              <p className="text-base font-bold">Accueil des chiens (facultatif)</p>
+              <p className="text-sm text-ink-soft">Ces précisions rassurent les propriétaires de chiens et s’affichent sur votre annonce.</p>
+              <Grille>
+                <Choix
+                  label="Nombre de chiens maximum"
+                  value={d.chiens_nombre || 'Non précisé'}
+                  onChange={v => maj('chiens_nombre', v === 'Non précisé' ? '' : v)}
+                  options={['Non précisé', '1', '2', '3']}
+                />
+                <Choix
+                  label="Gabarit accepté"
+                  value={TAILLES_CHIEN.find(t => t[0] === d.chiens_taille)?.[1] ?? 'Non précisé'}
+                  onChange={v => maj('chiens_taille', TAILLES_CHIEN.find(t => t[1] === v)?.[0] ?? '')}
+                  options={['Non précisé', ...TAILLES_CHIEN.filter(t => !(t[0] === 'petits' && d.equipements.includes('chien_10kg'))).map(t => t[1])]}
+                />
+                <Champ
+                  label="Supplément pour le chien (€, facultatif)"
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  value={d.chiens_supplement}
+                  onChange={v => maj('chiens_supplement', v)}
+                />
+                <Choix
+                  label="Le supplément est compté"
+                  value={d.chiens_supplement_unite === 'nuit' ? 'Par nuit' : 'Par séjour'}
+                  onChange={v => maj('chiens_supplement_unite', v === 'Par nuit' ? 'nuit' : 'sejour')}
+                  options={['Par séjour', 'Par nuit']}
+                />
+              </Grille>
+              <Case label="Jardin ou extérieur entièrement clos" checked={d.chiens_jardin_clos} onChange={v => maj('chiens_jardin_clos', v)} />
+              <Champ
+                label="Conditions (facultatif)"
+                value={d.chiens_conditions}
+                onChange={v => maj('chiens_conditions', v.slice(0, 200))}
+                placeholder="Pas sur les lits ni le canapé, à signaler à la réservation"
+              />
+            </div>
           )}
         </fieldset>
       ))}

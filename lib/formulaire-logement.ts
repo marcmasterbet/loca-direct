@@ -43,6 +43,12 @@ export type DonneesLogement = {
   bon_plan_fin: string
   bon_plan_prix: string
   bon_plan_texte: string
+  chiens_nombre: string
+  chiens_taille: string
+  chiens_supplement: string
+  chiens_supplement_unite: 'sejour' | 'nuit'
+  chiens_jardin_clos: boolean
+  chiens_conditions: string
   frais_sur_place_unite: 'nuit' | 'personne'
   whatsapp: string
   site_web: string
@@ -97,6 +103,12 @@ export const LOGEMENT_VIDE: DonneesLogement = {
   bon_plan_fin: '',
   bon_plan_prix: '',
   bon_plan_texte: '',
+  chiens_nombre: '',
+  chiens_taille: '',
+  chiens_supplement: '',
+  chiens_supplement_unite: 'sejour',
+  chiens_jardin_clos: false,
+  chiens_conditions: '',
   frais_sur_place_unite: 'personne',
   whatsapp: '',
   site_web: '',
@@ -158,6 +170,12 @@ export function depuisVitrine(v: Record<string, unknown>): DonneesLogement {
     bon_plan_fin: texte(v.bon_plan_fin).slice(0, 10),
     bon_plan_prix: v.bon_plan_prix ? String(v.bon_plan_prix) : '',
     bon_plan_texte: texte(v.bon_plan_texte),
+    chiens_nombre: v.chiens_nombre ? String(v.chiens_nombre) : '',
+    chiens_taille: texte(v.chiens_taille),
+    chiens_supplement: v.chiens_supplement ? String(v.chiens_supplement) : '',
+    chiens_supplement_unite: v.chiens_supplement_unite === 'nuit' ? 'nuit' : 'sejour',
+    chiens_jardin_clos: !!v.chiens_jardin_clos,
+    chiens_conditions: texte(v.chiens_conditions),
     frais_sur_place_unite: v.frais_sur_place_unite === 'nuit' ? 'nuit' : 'personne',
     whatsapp: texte(v.whatsapp),
     site_web: texte(v.site_web),
