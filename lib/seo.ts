@@ -70,16 +70,39 @@ const MOTS_LOGEMENT =
   /\b(appartement|appart|maison|gite|villa|chalet|mobil[- ]?home|mobile[- ]?home|studio|chambre|logement|location|duplex|loft|bungalow|cabane|roulotte|yourte|tiny|peniche|mas|bastide|longere|ferme|cottage|t[1-6]|f[1-6]|residence|pavillon|camping|caravane|chateau|manoir|moulin|domaine|suite)s?\b/
 
 /** Ajoute le type de logement devant un titre qui ne dit pas ce qu'on loue */
+/** Ville écrite proprement : « VALRAS PLAGE » → « Valras-Plage », « le rouget pers » → « Le Rouget-Pers » */
+export function villePropre(ville: string): string {
+  const v = ville.replace(/\s+/g, ' ').trim()
+  // On ne touche qu'aux villes écrites tout en majuscules ou tout en minuscules
+  if (v !== v.toUpperCase() && v !== v.toLowerCase()) return v
+  const petits = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'sur', 'sous', 'en', 'et', 'aux', 'au', "d'", "l'"])
+  return v
+    .toLowerCase()
+    .split(/([ -])/)
+    .map((m, i) => (m === ' ' || m === '-' ? m : i > 0 && petits.has(m) ? m : m.charAt(0).toUpperCase() + m.slice(1)))
+    .join('')
+    .replace(/ /g, '-')
+    // Les communes qui commencent par un article gardent l'espace : « Le Rouget-Pers », « Le Dévoluy »
+    .replace(/^(Le|La|Les)-/, '$1 ')
+}
+
+/** Titre d'annonce nettoyé : espaces, point final, première lettre en majuscule */
+function titrePropre(titre: string): string {
+  const t = titre.replace(/\s+/g, ' ').trim().replace(/[.;,:!]+$/, '').trim()
+  return t.charAt(0).toUpperCase() + t.slice(1)
+}
+
 export function titreAvecType(titre: string, type?: string | null): string {
-  const propre = titre.replace(/\s+/g, ' ').trim()
+  const propre = titrePropre(titre)
   const t = type?.trim()
   if (!t || t === 'Autre' || MOTS_LOGEMENT.test(sansAccent(propre))) return propre
   return `${t} : ${propre}`
 }
 
-export function titreAnnonce(titre: string, ville: string | null, max = 60): string {
-  const propre = titre.replace(/\s+/g, ' ').trim()
-  if (!ville) return titreGoogle(propre, max)
+export function titreAnnonce(titre: string, villeBrute: string | null, max = 60): string {
+  const propre = titrePropre(titre)
+  if (!villeBrute?.trim()) return titreGoogle(propre, max)
+  const ville = villePropre(villeBrute)
   // La ville est déjà dans le titre : on ne la répète pas
   if (sansAccent(propre).includes(sansAccent(ville.trim()))) {
     return `${propre} | LocaDirect`.length <= max ? `${propre} | LocaDirect` : titreGoogle(propre, max)
