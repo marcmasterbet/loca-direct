@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { after } from 'next/server'
+import { isAdmin } from './session'
 
 // Compte les vues et les contacts, de façon anonyme : ni adresse IP, ni cookie, ni identifiant du visiteur.
 // On garde seulement : quoi (logement ou pro), quel type (vue, WhatsApp, numéro affiché), d'où vient
@@ -25,8 +26,11 @@ function source(entetes: Headers, refForce?: string | null): string | null {
   }
 }
 
-/** Enregistre l'événement après la réponse, sans jamais ralentir ni bloquer le visiteur. */
-export function enregistrerEvenement(
+/**
+ * Enregistre l'événement après la réponse, sans jamais ralentir ni bloquer le visiteur.
+ * Rien n'est compté sur les versions de test Vercel, ni pour l'administrateur connecté.
+ */
+export async function enregistrerEvenement(
   entetes: Headers,
   cible: CibleEvenement,
   id: string,
@@ -35,6 +39,12 @@ export function enregistrerEvenement(
 ) {
   const ua = entetes.get('user-agent') || ''
   if (!ua || ROBOTS.test(ua) || !UUID.test(id)) return
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production') return
+  try {
+    if (await isAdmin()) return
+  } catch {
+    // Pas de cookies lisibles : on compte normalement
+  }
   const ligne = {
     cible_type: cible,
     cible_id: id,

@@ -5,6 +5,6 @@ import { enregistrerEvenement } from '@/lib/evenements'
 //   POST /api/vue?logement=<id>&ref=<page d'où vient le visiteur>
 export async function POST(request: NextRequest) {
   const logement = request.nextUrl.searchParams.get('logement')
-  if (logement) enregistrerEvenement(request.headers, 'logement', logement, 'vue', request.nextUrl.searchParams.get('ref') || '')
+  if (logement) await enregistrerEvenement(request.headers, 'logement', logement, 'vue', request.nextUrl.searchParams.get('ref') || '')
   return new NextResponse(null, { status: 204, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } })
 }

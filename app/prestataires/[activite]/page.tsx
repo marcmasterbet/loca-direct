@@ -207,7 +207,7 @@ async function FichePrestataire({ id, isLoggedIn }: { id: string; isLoggedIn: bo
     .update({ nb_vues: (p.nb_vues || 0) + 1 })
     .eq('id', p.id)
     .then(() => {})
-  enregistrerEvenement(await headers(), 'prestataire', p.id, 'vue')
+  await enregistrerEvenement(await headers(), 'prestataire', p.id, 'vue')
 
   const metier = metierParNom(p.activite)
   const regionSlug = slugRegion(p.region)
