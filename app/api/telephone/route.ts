@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextResponse, type NextRequest } from 'next/server'
+import { enregistrerEvenement } from '@/lib/evenements'
 
 // Donne le numéro d'un prestataire, ou d'un propriétaire (son numéro WhatsApp, pour appeler
 // ou écrire un SMS quand le voyageur n'a pas WhatsApp), seulement au clic sur « Afficher le numéro ».
@@ -19,6 +20,7 @@ export async function GET(request: NextRequest) {
       .single()
     // Le propriétaire peut demander que son numéro ne soit jamais affiché
     const numero = !data?.masquer_telephone && typeof data?.whatsapp === 'string' ? data.whatsapp.trim() : ''
+    if (numero) enregistrerEvenement(request.headers, 'logement', logement, 'telephone')
     return NextResponse.json({ telephone: numero || null }, { status: numero ? 200 : 404, headers: entetes })
   }
   const id = request.nextUrl.searchParams.get('prestataire')
@@ -30,5 +32,6 @@ export async function GET(request: NextRequest) {
     .eq('statut', 'active')
     .single()
   const telephone = typeof data?.telephone === 'string' ? data.telephone.trim() : ''
+  if (telephone) enregistrerEvenement(request.headers, 'prestataire', id, 'telephone')
   return NextResponse.json({ telephone: telephone || null }, { status: telephone ? 200 : 404, headers: entetes })
 }

@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { NextResponse, type NextRequest } from 'next/server'
 import { SITE_URL } from '@/lib/seo'
+import { enregistrerEvenement } from '@/lib/evenements'
 
 // Ouvre WhatsApp vers le propriétaire ou le prestataire, sans compte.
 // Le numéro n'est jamais écrit dans les pages : il n'est lu qu'au moment du clic,
@@ -38,6 +39,7 @@ export async function GET(request: NextRequest) {
       .single()
     const numero = numeroInternational(data?.whatsapp)
     if (!data || !numero) return NextResponse.redirect(`${SITE_URL}/vitrine/${encodeURIComponent(logement)}`, 302)
+    enregistrerEvenement(request.headers, 'logement', data.id, 'whatsapp')
     return versWhatsapp(
       numero,
       `Bonjour, je suis intéressé(e) par votre logement « ${data.titre} » vu sur LocaDirect : ${SITE_URL}/vitrine/${data.id}`
@@ -53,6 +55,7 @@ export async function GET(request: NextRequest) {
       .single()
     const numero = numeroInternational(data?.whatsapp)
     if (!data || !numero) return NextResponse.redirect(`${SITE_URL}/prestataires`, 302)
+    enregistrerEvenement(request.headers, 'prestataire', data.id, 'whatsapp')
     return versWhatsapp(
       numero,
       `Bonjour${data.prenom ? ` ${data.prenom}` : ''}, j'ai trouvé votre profil sur LocaDirect et je souhaite vous contacter.`

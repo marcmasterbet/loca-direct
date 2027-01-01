@@ -11,7 +11,7 @@ const mail = <a href="mailto:contact@seokraft.fr">contact@seokraft.fr</a>
 
 export default function ConfidentialitePage() {
   return (
-    <PageLegale titre="Politique de confidentialité" maj="20 décembre 2026">
+    <PageLegale titre="Politique de confidentialité" maj="1er janvier 2027">
       <p>
         Cette page explique quelles données personnelles LocaDirect utilise, pourquoi, et comment vous gardez la main
         dessus. Nous ne vendons aucune donnée et n’affichons aucune publicité.
@@ -61,6 +61,15 @@ export default function ConfidentialitePage() {
             <td>Mesure d’audience (Google Analytics)</td>
             <td>Compter les visites et améliorer le site</td>
             <td>Consentement, voir la <a href="/cookies">page cookies</a></td>
+          </tr>
+          <tr>
+            <td>
+              Comptage anonyme des vues et des contacts&nbsp;: annonce ou fiche consultée, clic sur WhatsApp ou sur «&nbsp;Afficher
+              le numéro&nbsp;», date, site d’où vient le visiteur, mobile ou ordinateur. Ni adresse IP, ni cookie, ni identifiant
+              du visiteur.
+            </td>
+            <td>Montrer aux propriétaires et aux professionnels combien de visiteurs ont vu leur annonce ou les ont contactés</td>
+            <td>Intérêt légitime</td>
           </tr>
           <tr>
             <td>E-mail et nom des professionnels inscrits à l’annuaire</td>
