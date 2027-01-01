@@ -6,6 +6,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import SiteHeader from '@/components/site/SiteHeader'
 import ListingCard from '@/components/listing/ListingCard'
+import Statistiques from '@/components/espace/Statistiques'
+import type { Statistiques as Stats } from '@/lib/statistiques'
 import PhotoLightbox from '@/components/PhotoLightbox'
 
 export type Onglet = 'annonces' | 'favoris' | 'compte'
@@ -79,6 +81,7 @@ export default function EspaceClient({
   favoris,
   favorisPrestataires,
   alertes,
+  statistiques,
 }: {
   ongletInitial: Onglet
   user: User
@@ -87,6 +90,7 @@ export default function EspaceClient({
   favoris: Favori[]
   favorisPrestataires: FavoriPrestataire[]
   alertes: Alerte[]
+  statistiques: Stats
 }) {
   const router = useRouter()
   const [onglet, setOnglet] = useState<Onglet>(ongletInitial)
@@ -137,7 +141,7 @@ export default function EspaceClient({
           </div>
         </nav>
 
-        {onglet === 'annonces' && <MesAnnonces vitrines={vitrines} prestataires={prestataires} />}
+        {onglet === 'annonces' && <MesAnnonces vitrines={vitrines} prestataires={prestataires} statistiques={statistiques} />}
         {onglet === 'favoris' && (
           <Favoris favoris={favoris} favorisPrestataires={favorisPrestataires} alertes={alertes} />
         )}
@@ -202,7 +206,15 @@ function Vignette({ src, alt, photos = [] }: { src?: string | null; alt: string;
   )
 }
 
-function MesAnnonces({ vitrines, prestataires }: { vitrines: Vitrine[]; prestataires: Prestataire[] }) {
+function MesAnnonces({
+  vitrines,
+  prestataires,
+  statistiques,
+}: {
+  vitrines: Vitrine[]
+  prestataires: Prestataire[]
+  statistiques: Stats
+}) {
   return (
     <div className="flex flex-col gap-10">
       <Section
@@ -225,7 +237,7 @@ function MesAnnonces({ vitrines, prestataires }: { vitrines: Vitrine[]; prestata
         ) : (
           <ul className="flex flex-col gap-4">
             {vitrines.map(v => (
-              <LigneLogement key={v.id} v={v} />
+              <LigneLogement key={v.id} v={v} stats={statistiques[v.id]} />
             ))}
           </ul>
         )}
@@ -251,7 +263,7 @@ function MesAnnonces({ vitrines, prestataires }: { vitrines: Vitrine[]; prestata
         ) : (
           <ul className="flex flex-col gap-4">
             {prestataires.map(p => (
-              <LignePrestataire key={p.id} p={p} />
+              <LignePrestataire key={p.id} p={p} stats={statistiques[p.id]} />
             ))}
           </ul>
         )}
@@ -260,7 +272,7 @@ function MesAnnonces({ vitrines, prestataires }: { vitrines: Vitrine[]; prestata
   )
 }
 
-function LigneLogement({ v }: { v: Vitrine }) {
+function LigneLogement({ v, stats }: { v: Vitrine; stats: Stats[string] | undefined }) {
   const router = useRouter()
   const [enCours, setEnCours] = useState(false)
   const [confirmer, setConfirmer] = useState(false)
@@ -325,6 +337,7 @@ function LigneLogement({ v }: { v: Vitrine }) {
         </p>
       )}
 
+      {visible && <Statistiques stats={stats} libelleVues="Vues de l’annonce" />}
       <div className="flex flex-wrap gap-2">
         <Link href={`/espace/ma-vitrine/${v.id}/modifier`} className={boutonViolet}>
           Modifier
@@ -390,7 +403,7 @@ function LigneLogement({ v }: { v: Vitrine }) {
   )
 }
 
-function LignePrestataire({ p }: { p: Prestataire }) {
+function LignePrestataire({ p, stats }: { p: Prestataire; stats: Stats[string] | undefined }) {
   const router = useRouter()
   const [confirmer, setConfirmer] = useState(false)
   const [enCours, setEnCours] = useState(false)
@@ -428,6 +441,7 @@ function LignePrestataire({ p }: { p: Prestataire }) {
           <strong className="font-semibold">À corriger&nbsp;:</strong> {p.motif_refus}
         </p>
       )}
+      {enLigne && <Statistiques stats={stats} libelleVues="Visites de la fiche" />}
       <div className="flex flex-wrap gap-2">
         <Link href={`/espace/devenir-prestataire/${p.id}/modifier`} className={boutonViolet}>
           Modifier ma fiche

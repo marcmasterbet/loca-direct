@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
 import EspaceClient, { type Onglet } from './EspaceClient'
 import { getSessionUserId, publicUser } from '@/lib/session'
+import { statistiquesDe } from '@/lib/statistiques'
 
 export const dynamic = 'force-dynamic'
 
@@ -49,6 +50,8 @@ export default async function EspacePage({ searchParams }: { searchParams: Promi
       supabase.from('alertes').select('*').eq('user_id', userId).order('created_at', { ascending: false }),
     ])
 
+  const statistiques = await statistiquesDe([...(vitrines || []), ...(prestataires || [])].map(x => x.id))
+
   const demande = tab ? (ANCIENS[tab] ?? (ONGLETS as string[]).find(o => o === tab)) : undefined
   // Un compte voyageur sans annonce arrive directement sur ses favoris
   const sansAnnonce = !vitrines?.length && !prestataires?.length
@@ -64,6 +67,7 @@ export default async function EspacePage({ searchParams }: { searchParams: Promi
       favoris={favoris || []}
       favorisPrestataires={favorisPrestataires || []}
       alertes={alertes || []}
+      statistiques={statistiques}
     />
   )
 }

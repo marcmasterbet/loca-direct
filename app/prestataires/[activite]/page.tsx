@@ -1,5 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import { notFound } from 'next/navigation'
+import { headers } from 'next/headers'
+import { enregistrerEvenement } from '@/lib/evenements'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
@@ -205,6 +207,7 @@ async function FichePrestataire({ id, isLoggedIn }: { id: string; isLoggedIn: bo
     .update({ nb_vues: (p.nb_vues || 0) + 1 })
     .eq('id', p.id)
     .then(() => {})
+  enregistrerEvenement(await headers(), 'prestataire', p.id, 'vue')
 
   const metier = metierParNom(p.activite)
   const regionSlug = slugRegion(p.region)

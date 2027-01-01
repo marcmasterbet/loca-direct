@@ -1,7 +1,7 @@
 'use client'
 
 import { prixNuitValide } from '@/lib/prix'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -82,6 +82,19 @@ function texte(v: unknown) {
 
 export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisins }: Props) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+
+  // Une vue comptée par visite (pas à chaque rechargement), de façon anonyme
+  useEffect(() => {
+    const cle = `ld_vue_${vitrine.id}`
+    try {
+      if (sessionStorage.getItem(cle)) return
+      sessionStorage.setItem(cle, '1')
+    } catch {
+      // Stockage indisponible : on compte quand même
+    }
+    const url = `/api/vue?logement=${encodeURIComponent(vitrine.id)}&ref=${encodeURIComponent(document.referrer)}`
+    if (!navigator.sendBeacon?.(url)) fetch(url, { method: 'POST', keepalive: true }).catch(() => {})
+  }, [vitrine.id])
   const [photoMobile, setPhotoMobile] = useState(0)
   const [tousEquipements, setTousEquipements] = useState(false)
 
