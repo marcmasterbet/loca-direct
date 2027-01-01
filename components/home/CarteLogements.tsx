@@ -151,8 +151,39 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
     [points, filtre]
   )
 
+  // La carte (gros programme) ne se charge que quand elle est à l'écran et que la page est au repos :
+  // l'accueil répond tout de suite au doigt, la carte arrive juste après.
+  const [demarrer, setDemarrer] = useState(false)
+  useEffect(() => {
+    const el = enveloppe.current
+    if (!el) return
+    let idle: number | undefined
+    const lancer = () => {
+      const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }
+      if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setDemarrer(true), { timeout: 2500 })
+      else idle = window.setTimeout(() => setDemarrer(true), 800)
+    }
+    const obs = new IntersectionObserver(
+      entrees => {
+        if (entrees.some(e => e.isIntersecting)) {
+          obs.disconnect()
+          if (document.readyState === 'complete') lancer()
+          else window.addEventListener('load', lancer, { once: true })
+        }
+      },
+      { rootMargin: '200px' }
+    )
+    obs.observe(el)
+    return () => {
+      obs.disconnect()
+      window.removeEventListener('load', lancer)
+      if (idle !== undefined) window.clearTimeout(idle)
+    }
+  }, [])
+
   // Création de la carte, une seule fois.
   useEffect(() => {
+    if (!demarrer) return
     let annule = false
     import('maplibre-gl').then(maplibregl => {
       // MapLibre 6 : le « worker » est servi depuis /public (copié à l'installation)
@@ -235,7 +266,7 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
       carte.current?.remove()
       carte.current = null
     }
-  }, [])
+  }, [demarrer])
 
   // Plein écran : la carte prend toute la fenêtre (fonctionne aussi sur iPhone,
   // contrairement au plein écran du navigateur). On déplace la carte d'un doigt.

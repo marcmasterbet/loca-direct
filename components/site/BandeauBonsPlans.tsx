@@ -9,7 +9,7 @@ const CLE = 'ld_bandeau_bons_plans'
 export default function BandeauBonsPlans() {
   const id = useId()
   const chemin = usePathname() || ''
-  const [masque, setMasque] = useState(true)
+  const [masque, setMasque] = useState(false)
   const [email, setEmail] = useState('')
   const [etat, setEtat] = useState<'repos' | 'envoi' | 'ok' | 'erreur'>('repos')
   const [message, setMessage] = useState('')
@@ -48,7 +48,7 @@ export default function BandeauBonsPlans() {
   }
 
   return (
-    <aside aria-labelledby={`${id}-t`} className="bg-brand text-white">
+    <aside data-bandeau-bons-plans aria-labelledby={`${id}-t`} className="bg-brand text-white">
       <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6">
         <p id={`${id}-t`} className="text-[15px] font-bold">
           Les bons plans, avant tout le monde
