@@ -72,7 +72,14 @@ const MOTS_LOGEMENT =
 /** Ajoute le type de logement devant un titre qui ne dit pas ce qu'on loue */
 /** Ville écrite proprement : « VALRAS PLAGE » → « Valras-Plage », « le rouget pers » → « Le Rouget-Pers » */
 export function villePropre(ville: string): string {
-  const v = ville.replace(/\s+/g, ' ').trim()
+  // Code postal et ponctuation retirés : « PONTARLIER, 25300 » → « PONTARLIER »
+  // « Besançon, Franche-Comte » → « Besançon » : on garde la partie avant la virgule
+  const v = (ville.split(',').map(x => x.trim()).find(x => x && !/^\d+$/.test(x)) ?? ville)
+    .replace(/\(?\b\d{5}\b\)?/g, ' ')
+    .replace(/[,;]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[\s-]+$/, '') || ville.trim()
   // On ne touche qu'aux villes écrites tout en majuscules ou tout en minuscules
   if (v !== v.toUpperCase() && v !== v.toLowerCase()) return v
   const petits = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'sur', 'sous', 'en', 'et', 'aux', 'au', "d'", "l'"])

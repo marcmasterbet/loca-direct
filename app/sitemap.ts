@@ -314,7 +314,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const p of prestataires || []) {
     const activiteSlug = Object.entries(ACTIVITES_SLUGS).find(([, nom]) => nom === p.activite)?.[0]
     const villeSlug = p.ville ? slugifier(p.ville) : ''
-    if (activiteSlug && villeSlug && !slugsRegions.has(villeSlug)) metierVille.add(`${activiteSlug}/${villeSlug}`)
+    if (activiteSlug && villeSlug && !slugsRegions.has(villeSlug) && !/^\d+$/.test(villeSlug)) metierVille.add(`${activiteSlug}/${villeSlug}`)
   }
   const prestatairesVillesPages: MetadataRoute.Sitemap = Array.from(metierVille).map(key => ({
     url: `${BASE_URL}/prestataires/${key}`,

@@ -78,7 +78,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: titre },
     description,
     alternates: { canonical: `${SITE_URL}/prestataires/${m.slug}/${region}` },
-    ...(liste.length < MIN_PRESTATAIRES_INDEX ? { robots: NOINDEX } : {}),
+    // Une « ville » qui n'est qu'un code postal (94000) ne mérite pas d'être dans Google
+    ...(liste.length < MIN_PRESTATAIRES_INDEX || (d.ville && /^\d+$/.test(d.ville)) ? { robots: NOINDEX } : {}),
     openGraph: { title: titre, description, url: `${SITE_URL}/prestataires/${m.slug}/${region}` },
   }
 }
