@@ -470,6 +470,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
               <div className="rounded-[26px] bg-white p-6 shadow-[0_0_0_1px_#e4e3ee,0_8px_24px_rgba(23,22,42,0.06)]">
                 {contact}
               </div>
+              <BoutonPartager titre={titre} id={vitrine.id} />
               <a
                 href={`mailto:contact@seokraft.fr?subject=${encodeURIComponent(`Signalement de l'annonce ${vitrine.id}`)}`}
                 className="flex min-h-[44px] items-center justify-center text-sm text-muted no-underline hover:text-ink hover:underline"
@@ -551,5 +552,62 @@ function IconeWhatsapp() {
     <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden fill="currentColor">
       <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.23 3.7 8.23 8.24 0 4.55-3.7 8.24-8.23 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z" />
     </svg>
+  )
+}
+
+/** Partage de l'annonce par le voyageur : menu du téléphone, sinon WhatsApp et copie du lien. */
+function BoutonPartager({ titre, id }: { titre: string; id: string }) {
+  const [copie, setCopie] = useState(false)
+  const [ouvert, setOuvert] = useState(false)
+  const lien = `https://www.loca-direct.fr/vitrine/${id}`
+  const partager = async () => {
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: titre, url: lien })
+        trackEvent('partage_logement', { logement_id: id, moyen: 'natif' })
+      } catch {
+        // Partage annulé
+      }
+      return
+    }
+    setOuvert(o => !o)
+  }
+  const copier = async () => {
+    try {
+      await navigator.clipboard.writeText(lien)
+      setCopie(true)
+      trackEvent('partage_logement', { logement_id: id, moyen: 'lien' })
+      setTimeout(() => setCopie(false), 2000)
+    } catch {
+      // Presse-papiers indisponible
+    }
+  }
+  return (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        onClick={partager}
+        aria-expanded={ouvert}
+        className="flex min-h-[48px] items-center justify-center rounded-2xl bg-white text-base font-bold text-ink shadow-[0_0_0_1px_#e4e3ee] hover:bg-surface"
+      >
+        Partager ce logement
+      </button>
+      {ouvert && (
+        <div className="flex gap-2">
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(`${titre} sur LocaDirect : ${lien}`)}`}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => trackEvent('partage_logement', { logement_id: id, moyen: 'whatsapp' })}
+            className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-surface text-sm font-semibold text-ink no-underline"
+          >
+            Sur WhatsApp
+          </a>
+          <button type="button" onClick={copier} className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-surface text-sm font-semibold text-ink">
+            <span aria-live="polite">{copie ? 'Lien copié' : 'Copier le lien'}</span>
+          </button>
+        </div>
+      )}
+    </div>
   )
 }

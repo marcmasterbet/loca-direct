@@ -38,6 +38,8 @@ function normaliser(s: string) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 }
 
+const a = (v: Logement, ...cles: string[]) => Array.isArray(v.equipements) && cles.some(c => v.equipements!.includes(c))
+const VOYAGEURS = [2, 4, 6, 8, 10]
 const chienOk = (v: Logement) => Array.isArray(v.equipements) && v.equipements.includes('chien_10kg')
 
 type Props = {
@@ -56,9 +58,12 @@ export default function LogementsClient({ logements, chemin = '/logements', regi
   const [region, setRegion] = useState(params.get('region') ?? '')
   const [type, setType] = useState(params.get('type') ?? '')
   const [chien, setChien] = useState(params.get('chien') === '1')
+  const [piscine, setPiscine] = useState(params.get('piscine') === '1')
+  const [jardin, setJardin] = useState(params.get('jardin') === '1')
+  const [voyageurs, setVoyageurs] = useState(Number(params.get('voyageurs')) || 0)
   const [tri, setTri] = useState<Tri>((params.get('tri') as Tri) in TRIS ? (params.get('tri') as Tri) : 'recents')
   // Nombre de logements affichés : revient à une page quand un filtre change.
-  const cle = [ville, region, type, chien, tri].join('|')
+  const cle = [ville, region, type, chien, piscine, jardin, voyageurs, tri].join('|')
   const [pagination, setPagination] = useState({ cle, nombre: PAR_PAGE })
   const nombre = pagination.cle === cle ? pagination.nombre : PAR_PAGE
 
@@ -69,10 +74,13 @@ export default function LogementsClient({ logements, chemin = '/logements', regi
     if (region) q.set('region', region)
     if (type) q.set('type', type)
     if (chien) q.set('chien', '1')
+    if (piscine) q.set('piscine', '1')
+    if (jardin) q.set('jardin', '1')
+    if (voyageurs) q.set('voyageurs', String(voyageurs))
     if (tri !== 'recents') q.set('tri', tri)
     const s = q.toString()
     window.history.replaceState(null, '', s ? `${chemin}?${s}` : chemin)
-  }, [ville, region, type, chien, tri, chemin])
+  }, [ville, region, type, chien, piscine, jardin, voyageurs, tri, chemin])
 
   const resultats = useMemo(() => {
     const cible = normaliser(ville)
@@ -81,7 +89,10 @@ export default function LogementsClient({ logements, chemin = '/logements', regi
         (!cible || normaliser(v.ville || '').includes(cible)) &&
         (!region || v.region === region) &&
         (!type || v.type_logement === type) &&
-        (!chien || chienOk(v))
+        (!chien || chienOk(v)) &&
+        (!piscine || a(v, 'piscine', 'piscine_priv')) &&
+        (!jardin || a(v, 'jardin')) &&
+        (!voyageurs || (Number(v.capacite) || 0) >= voyageurs)
     )
     const dispo = (v: Logement) => (v.statut === 'active' ? 0 : 1)
     return liste.sort((a, b) => {
@@ -94,9 +105,9 @@ export default function LogementsClient({ logements, chemin = '/logements', regi
       }
       return (b.created_at ?? '').localeCompare(a.created_at ?? '')
     })
-  }, [logements, ville, region, type, chien, tri])
+  }, [logements, ville, region, type, chien, piscine, jardin, voyageurs, tri])
 
-  const filtresActifs = !!(ville || region || type || chien)
+  const filtresActifs = !!(ville || region || type || chien || piscine || jardin || voyageurs)
 
   const champ =
     'min-h-[48px] rounded-[14px] border-0 bg-white px-4 text-base text-ink shadow-[inset_0_0_0_1.5px_#e4e3ee] outline-none focus:shadow-[inset_0_0_0_2px_#5534e8]'
@@ -142,6 +153,30 @@ export default function LogementsClient({ logements, chemin = '/logements', regi
               ))}
             </select>
           </label>
+          <label className="flex flex-col gap-1">
+            <span className="text-sm font-semibold text-ink-soft">Voyageurs</span>
+            <select value={voyageurs} onChange={e => setVoyageurs(Number(e.target.value))} className={`${champ} pr-9`}>
+              <option value={0}>Peu importe</option>
+              {VOYAGEURS.map(n => (
+                <option key={n} value={n}>
+                  {n} ou plus
+                </option>
+              ))}
+            </select>
+          </label>
+          {([['Piscine', piscine, setPiscine], ['Jardin', jardin, setJardin]] as const).map(([label, actif, changer]) => (
+            <button
+              key={label}
+              type="button"
+              aria-pressed={actif}
+              onClick={() => changer(x => !x)}
+              className={`min-h-[48px] self-end rounded-[14px] px-4 text-base font-bold ${
+                actif ? 'bg-ink text-white' : 'bg-white text-ink shadow-[inset_0_0_0_1.5px_#e4e3ee]'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
           {!chienFixe && (
           <button
             type="button"
@@ -166,6 +201,9 @@ export default function LogementsClient({ logements, chemin = '/logements', regi
                   setRegion('')
                   setType('')
                   setChien(false)
+                  setPiscine(false)
+                  setJardin(false)
+                  setVoyageurs(0)
                 }}
                 className="ml-3 min-h-[44px] font-semibold text-brand hover:underline"
               >
