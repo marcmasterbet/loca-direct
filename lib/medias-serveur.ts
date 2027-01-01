@@ -35,6 +35,18 @@ export function champsMedias(data: Record<string, unknown>): Record<string, stri
     out.bon_plan_prix = valide ? prix : null
     out.bon_plan_texte = valide ? String(data.bon_plan_texte ?? '').trim().slice(0, 80) || null : null
   }
+  // Accueil des chiens : informations données par le propriétaire
+  if ('chiens_nombre' in data) {
+    const n = parseInt(String(data.chiens_nombre ?? ''), 10)
+    out.chiens_nombre = n > 0 && n < 10 ? n : null
+  }
+  if ('chiens_taille' in data) out.chiens_taille = ['petits', 'tous', 'grands'].includes(String(data.chiens_taille)) ? String(data.chiens_taille) : null
+  if ('chiens_supplement' in data) {
+    out.chiens_supplement = montant(data.chiens_supplement)
+    out.chiens_supplement_unite = data.chiens_supplement_unite === 'nuit' ? 'nuit' : 'sejour'
+  }
+  if (typeof data.chiens_jardin_clos === 'boolean') out.chiens_jardin_clos = data.chiens_jardin_clos
+  if ('chiens_conditions' in data) out.chiens_conditions = String(data.chiens_conditions ?? '').trim().slice(0, 200) || null
   if (data.est_professionnel === true) out.est_professionnel = true
   // Numéro jamais affiché : contact uniquement par message WhatsApp
   if (typeof data.masquer_telephone === 'boolean') out.masquer_telephone = data.masquer_telephone
@@ -66,6 +78,7 @@ export async function enregistrerAvecRepli<T>(
     if (!nom) return envoyer(champs)
     delete restants[nom]
     if (nom === 'frais_sur_place') delete restants.frais_sur_place_unite
+    if (nom === 'chiens_supplement') delete restants.chiens_supplement_unite
     resultat = await envoyer({ ...champs, ...restants })
   }
   return resultat
