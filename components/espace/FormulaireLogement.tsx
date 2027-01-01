@@ -183,6 +183,19 @@ function verifier(d: DonneesLogement, champs: (keyof DonneesLogement)[], requis:
   if (champs.includes('visite_3d_url') && d.visite_3d_url.trim() && !lireVisite3d(d.visite_3d_url)) {
     e.visite_3d_url = `Ce lien n’est pas reconnu. Collez le lien de partage ${SERVICES_VISITE}.`
   }
+  // Bon plan : tout ou rien, dates cohérentes, moins cher que le prix normal
+  if (champs.includes('prix_nuit') && (d.bon_plan_debut || d.bon_plan_fin || d.bon_plan_prix)) {
+    const auj = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date())
+    if (!d.bon_plan_debut) e.bon_plan_debut = 'Indiquez le premier jour de l’offre.'
+    if (!d.bon_plan_fin) e.bon_plan_fin = 'Indiquez le dernier jour de l’offre.'
+    else if (d.bon_plan_debut && d.bon_plan_fin < d.bon_plan_debut) e.bon_plan_fin = 'Le dernier jour doit être après le premier.'
+    else if (d.bon_plan_fin < auj) e.bon_plan_fin = 'Cette date est déjà passée.'
+    const promo = Number(d.bon_plan_prix)
+    const normal = Number(d.prix_nuit)
+    if (!(promo > 0)) e.bon_plan_prix = 'Indiquez le prix de l’offre par nuit.'
+    else if (!d.sans_prix && normal >= 10 && promo >= normal)
+      e.bon_plan_prix = `L’offre doit être moins chère que votre prix normal (${normal} € la nuit).`
+  }
   if (champs.includes('prix_nuit') && !d.sans_prix && d.prix_nuit && !(Number(d.prix_nuit) > 0)) {
     e.prix_nuit = 'Le prix doit être supérieur à 0.'
   }
@@ -556,6 +569,33 @@ function EtapePrix({ d, maj, erreurs }: PropsEtape) {
         <Choix label="Nombre de nuits minimum" value={d.duree_min} onChange={v => maj('duree_min', v)} options={DUREES_MIN} aide="Le séjour le plus court que vous acceptez. Il s’affiche sous le prix de l’annonce." />
         <Choix label="Type de location" value={d.type_location} onChange={v => maj('type_location', v)} options={TYPES_LOCATION} />
       </Grille>
+      <fieldset className="flex flex-col gap-3 rounded-[18px] bg-surface p-4 sm:p-5">
+        <legend className="sr-only">Bon plan (facultatif)</legend>
+        <p className="text-base font-bold" aria-hidden="true">Bon plan (facultatif)</p>
+        <p className="text-sm text-ink-soft">
+          Une semaine libérée, un prix réduit hors saison&nbsp;? Indiquez les dates et le prix de l’offre&nbsp;: elle
+          s’affiche sur votre annonce et dans la page des bons plans, puis disparaît seule après la date de fin.
+        </p>
+        <Grille>
+          <Champ label="Du" type="date" value={d.bon_plan_debut} onChange={v => maj('bon_plan_debut', v)} erreur={erreurs.bon_plan_debut} />
+          <Champ label="Au (dernier jour)" type="date" value={d.bon_plan_fin} onChange={v => maj('bon_plan_fin', v)} erreur={erreurs.bon_plan_fin} />
+          <Champ
+            label="Prix de l’offre par nuit (€)"
+            type="number"
+            inputMode="decimal"
+            min={1}
+            value={d.bon_plan_prix}
+            onChange={v => maj('bon_plan_prix', v)}
+            erreur={erreurs.bon_plan_prix}
+          />
+        </Grille>
+        <Champ
+          label="En quelques mots (facultatif)"
+          value={d.bon_plan_texte}
+          onChange={v => maj('bon_plan_texte', v.slice(0, 80))}
+          placeholder="Désistement : semaine libérée"
+        />
+      </fieldset>
     </>
   )
 }

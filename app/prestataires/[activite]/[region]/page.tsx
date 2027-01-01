@@ -127,7 +127,7 @@ export default async function MetierRegionPage({ params }: Props) {
     region
       ? supabase
           .from('vitrines')
-          .select('id, titre, ville, prix_nuit, prix_a_partir, photos, type_logement, statut, equipements, created_at')
+          .select('id, titre, ville, prix_nuit, prix_a_partir, bon_plan_debut, bon_plan_fin, bon_plan_prix, bon_plan_texte, photos, type_logement, statut, equipements, created_at')
           .eq('statut', 'active')
           .eq('region', region)
           .order('created_at', { ascending: false })

@@ -23,6 +23,18 @@ export function champsMedias(data: Record<string, unknown>): Record<string, stri
   }
   // Déclaration « je publie en tant que professionnel » : l'annonceur peut l'activer,
   // seul l'administrateur peut la retirer (depuis le panneau d'administration)
+  // Bon plan daté : gardé seulement s'il est complet, cohérent et moins cher que le prix normal
+  if ('bon_plan_debut' in data || 'bon_plan_fin' in data || 'bon_plan_prix' in data) {
+    const debut = /^\d{4}-\d{2}-\d{2}$/.test(String(data.bon_plan_debut ?? '')) ? String(data.bon_plan_debut) : null
+    const fin = /^\d{4}-\d{2}-\d{2}$/.test(String(data.bon_plan_fin ?? '')) ? String(data.bon_plan_fin) : null
+    const prix = montant(data.bon_plan_prix)
+    const normal = Number(String(data.prix_nuit ?? '').replace(',', '.'))
+    const valide = debut && fin && prix && fin >= debut && (!(normal >= 10) || prix < normal)
+    out.bon_plan_debut = valide ? debut : null
+    out.bon_plan_fin = valide ? fin : null
+    out.bon_plan_prix = valide ? prix : null
+    out.bon_plan_texte = valide ? String(data.bon_plan_texte ?? '').trim().slice(0, 80) || null : null
+  }
   if (data.est_professionnel === true) out.est_professionnel = true
   // Numéro jamais affiché : contact uniquement par message WhatsApp
   if (typeof data.masquer_telephone === 'boolean') out.masquer_telephone = data.masquer_telephone

@@ -9,7 +9,7 @@ import type { Logement } from '@/app/logements/LogementsClient'
 const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
 
 const COLONNES =
-  'id, titre, ville, code_postal, pays, region, type_logement, prix_nuit, prix_a_partir, capacite, nb_chambres, statut, photos, equipements, created_at'
+  'id, titre, ville, code_postal, pays, region, type_logement, prix_nuit, prix_a_partir, bon_plan_debut, bon_plan_fin, bon_plan_prix, bon_plan_texte, capacite, nb_chambres, statut, photos, equipements, created_at'
 
 type AvecCp = Logement & { code_postal?: string | null }
 

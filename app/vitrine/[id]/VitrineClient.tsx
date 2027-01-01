@@ -1,6 +1,7 @@
 'use client'
 
 import { prixNuitValide } from '@/lib/prix'
+import { bonPlanActif, periodeBonPlan } from '@/lib/bon-plan'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -140,6 +141,7 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
   ].filter(([, v]) => v) as [string, string][]
 
   const prix = euros(prixNuitValide(vitrine.prix_nuit))
+  const bonPlan = bonPlanActif(vitrine)
   const conseils = useConseilsAvantContact()
   const lienWhatsapp = `/api/whatsapp?logement=${vitrine.id}`
 
@@ -159,6 +161,15 @@ export default function VitrineClient({ vitrine, isLoggedIn, centre, fil, voisin
         )}
         <span className={`rounded-full px-3 py-1.5 text-sm font-bold ${statut.classe}`}>{statut.label}</span>
       </div>
+      {bonPlan && (
+        <div className="rounded-xl bg-[#fff1c2] px-3.5 py-3 text-ink">
+          <p className="text-base font-bold">
+            Bon plan&nbsp;: {euros(bonPlan.prix)} la nuit {periodeBonPlan(bonPlan)}
+          </p>
+          {bonPlan.texte && <p className="mt-0.5 text-sm text-ink-soft">{bonPlan.texte}</p>}
+          <p className="mt-1 text-sm text-ink-soft">Offre indiquée par le propriétaire : confirmez-la avec lui.</p>
+        </div>
+      )}
       {(euros(vitrine.prix_personne_sup) || euros(vitrine.frais_menage)) && (
         <ul className="flex flex-col gap-1 text-sm text-ink-soft">
           {euros(vitrine.prix_personne_sup) && (
