@@ -1,8 +1,9 @@
 import { prixNuitValide } from '@/lib/prix'
+import { bonPlanActif, periodeBonPlan, type ChampsBonPlan } from '@/lib/bon-plan'
 import Image from 'next/image'
 import Link from 'next/link'
 
-export type ListingCardData = {
+export type ListingCardData = ChampsBonPlan & {
   id: string
   titre: string | null
   ville: string | null
@@ -23,6 +24,7 @@ type Props = {
 export default function ListingCard({ v, badge, surFond = false, priorite = false }: Props) {
   const photo = v.photos?.[0]
   const titre = v.titre?.trim() || v.type_logement || 'Logement'
+  const bonPlan = bonPlanActif(v)
   return (
     <Link
       href={`/vitrine/${v.id}`}
@@ -56,6 +58,11 @@ export default function ListingCard({ v, badge, surFond = false, priorite = fals
         <div className="flex min-w-0 flex-col gap-0.5">
           <strong className="truncate text-base font-bold">{titre}</strong>
           <span className="truncate text-sm text-muted">{v.ville}</span>
+          {bonPlan && (
+            <span className="mt-0.5 self-start rounded-full bg-[#fff1c2] px-2.5 py-0.5 text-sm font-semibold text-ink">
+              Bon plan&nbsp;: {Math.round(bonPlan.prix)}&nbsp;€ {periodeBonPlan(bonPlan)}
+            </span>
+          )}
         </div>
         {prixNuitValide(v.prix_nuit) ? (
           <span className="whitespace-nowrap text-base">

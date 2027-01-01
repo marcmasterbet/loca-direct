@@ -24,7 +24,7 @@ type Props = { params: Promise<{ region: string }> }
 async function logementsDeLaRegion(nom: string): Promise<Logement[]> {
   const { data } = await supabase
     .from('vitrines')
-    .select('id, titre, ville, code_postal, pays, region, type_logement, prix_nuit, prix_a_partir, capacite, nb_chambres, statut, photos, equipements, created_at')
+    .select('id, titre, ville, code_postal, pays, region, type_logement, prix_nuit, prix_a_partir, bon_plan_debut, bon_plan_fin, bon_plan_prix, bon_plan_texte, capacite, nb_chambres, statut, photos, equipements, created_at')
     .in('statut', STATUTS_VISIBLES)
     .eq('region', nom)
     .order('created_at', { ascending: false })
