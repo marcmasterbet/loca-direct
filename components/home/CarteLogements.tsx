@@ -163,6 +163,8 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
       if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setDemarrer(true), { timeout: 2500 })
       else idle = window.setTimeout(() => setDemarrer(true), 800)
     }
+    // Sur téléphone, la carte n'est chargée qu'au premier toucher : un aperçu léger la remplace.
+    if (window.matchMedia('(max-width: 1023px)').matches) return
     const obs = new IntersectionObserver(
       entrees => {
         if (entrees.some(e => e.isIntersecting)) {
@@ -383,6 +385,8 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
         className="h-full w-full bg-[#eceaf4]"
       />
 
+      {!demarrer && <ApercuCarte points={points} onOuvrir={() => setDemarrer(true)} />}
+
       <div
         className={`pointer-events-none absolute inset-x-3 top-3 z-10 flex flex-wrap items-start justify-between gap-2 ${
           pleinEcran ? '' : 'lg:left-auto lg:right-6 lg:top-6 lg:justify-end'
@@ -429,3 +433,35 @@ export default function CarteLogements({ points }: { points: PointLogement[] }) 
     </div>
   )
 }
+
+/** Aperçu léger de la carte (aucun programme de carte chargé) : un point par logement. */
+function ApercuCarte({ points, onOuvrir }: { points: PointLogement[]; onOuvrir: () => void }) {
+  const [[ouest, sud], [est, nord]] = FRANCE
+  const k = Math.cos((46.5 * Math.PI) / 180)
+  const largeur = (est - ouest) * k
+  const hauteur = nord - sud
+  return (
+    <button
+      type="button"
+      onClick={onOuvrir}
+      className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-[#eceaf4] p-6 text-ink"
+    >
+      <svg viewBox={`0 0 ${largeur} ${hauteur}`} className="h-[62%] w-auto max-w-full" aria-hidden="true">
+        {points.map(p => (
+          <circle
+            key={p.id}
+            cx={(p.lngLat[0] - ouest) * k}
+            cy={nord - p.lngLat[1]}
+            r={0.13}
+            className={p.chien ? 'fill-[#e0a800]' : 'fill-brand'}
+            opacity={0.85}
+          />
+        ))}
+      </svg>
+      <span className="flex min-h-[48px] items-center rounded-[14px] bg-white px-5 text-base font-bold shadow-[0_0_0_1px_#e4e3ee,0_4px_16px_rgba(23,22,42,0.08)]">
+        Voir la carte des {points.length} logements
+      </span>
+    </button>
+  )
+}
+
