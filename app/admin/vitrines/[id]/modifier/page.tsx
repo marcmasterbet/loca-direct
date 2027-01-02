@@ -5,6 +5,8 @@ import { createClient } from '@supabase/supabase-js'
 import FormulaireLogement from '@/components/espace/FormulaireLogement'
 import { depuisVitrine } from '@/lib/formulaire-logement'
 import { isAdmin } from '@/lib/session'
+import { statistiquesDe } from '@/lib/statistiques'
+import Statistiques from '@/components/espace/Statistiques'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Modifier une annonce (admin)', robots: { index: false, follow: false } }
@@ -16,6 +18,7 @@ export default async function AdminModifierAnnonce({ params }: { params: Promise
   const { id } = await params
   const { data: vitrine } = await supabase.from('vitrines').select('*').eq('id', id).maybeSingle()
   if (!vitrine) notFound()
+  const stats = (await statistiquesDe([id]))[id]
 
   return (
     <div className="min-h-screen bg-surface text-ink">
@@ -28,6 +31,7 @@ export default async function AdminModifierAnnonce({ params }: { params: Promise
           <h1 className="text-[28px] font-bold tracking-[-0.03em]">Modifier l’annonce</h1>
           <p className="text-base text-ink-soft">{vitrine.titre}</p>
         </div>
+        <Statistiques stats={stats} libelleVues="Vues de l’annonce" />
         <FormulaireLogement
           id={id}
           initial={depuisVitrine(vitrine)}
