@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
 import AdminDashboardClient from './AdminDashboardClient'
 import { isAdmin } from '@/lib/session'
+import { sourcesDesVues, statistiquesDe } from '@/lib/statistiques'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Administration', robots: { index: false, follow: false } }
@@ -19,8 +20,15 @@ export default async function AdminDashboardPage({ searchParams }: { searchParam
     supabase.from('directloca_users').select('id', { count: 'exact', head: true }),
   ])
 
+  const [statistiques, sources] = await Promise.all([
+    statistiquesDe([...(vitrines || []), ...(prestataires || [])].map(x => x.id)),
+    sourcesDesVues(30),
+  ])
+
   return (
     <AdminDashboardClient
+      statistiques={statistiques}
+      sources={sources}
       ongletInitial={onglet === 'prestataires' ? 'prestataires' : 'logements'}
       vitrines={vitrines || []}
       prestataires={prestataires || []}

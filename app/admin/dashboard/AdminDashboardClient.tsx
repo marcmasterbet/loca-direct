@@ -2,6 +2,8 @@
 
 import { useMemo, useState, type ReactNode, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
+import Statistiques from '@/components/espace/Statistiques'
+import type { Periode, Statistiques as Stats } from '@/lib/statistiques'
 import Image from 'next/image'
 import Link from 'next/link'
 import Logo from '@/components/site/Logo'
@@ -110,17 +112,21 @@ export default function AdminDashboardClient({
   vitrines,
   prestataires,
   nbComptes,
+  statistiques,
+  sources,
 }: {
   ongletInitial: Onglet
   vitrines: Vitrine[]
   prestataires: Prestataire[]
   nbComptes: number | null
+  statistiques: Stats
+  sources: { source: string; vues: number }[]
 }) {
   const router = useRouter()
   const [onglet, setOnglet] = useState<Onglet>(ongletInitial)
   const [filtre, setFiltre] = useState('en_attente')
   const [recherche, setRecherche] = useState('')
-  const [tri, setTri] = useState<'recent' | 'visites'>('recent')
+  const [tri, setTri] = useState<'recent' | 'visites' | 'contacts'>('recent')
 
   const liste: (Vitrine | Prestataire)[] = onglet === 'logements' ? vitrines : prestataires
   const compte = (s: string) => (s === 'tous' ? liste.length : liste.filter(x => x.statut === s).length)
@@ -136,8 +142,18 @@ export default function AdminDashboardClient({
           : [nomPresta(x as Prestataire), (x as Prestataire).activite, x.ville, x.directloca_users?.email, (x as Prestataire).siret]
       return texte.join(' ').toLowerCase().includes(q)
     })
-      .sort((a, b) => (tri === 'visites' ? (b.nb_vues || 0) - (a.nb_vues || 0) : 0))
-  }, [liste, filtre, recherche, onglet, tri])
+      .sort((a, b) => {
+        if (tri === 'visites') return (b.nb_vues || 0) - (a.nb_vues || 0)
+        if (tri === 'contacts') {
+          const c = (x: { id: string }) => {
+            const s30 = statistiques[x.id]?.[30].actuelle
+            return s30 ? (s30.whatsapp + s30.telephone) * 1000 + s30.vues : 0
+          }
+          return c(b) - c(a)
+        }
+        return 0
+      })
+  }, [liste, filtre, recherche, onglet, tri, statistiques])
 
   const changerOnglet = (o: Onglet) => {
     setOnglet(o)
@@ -195,6 +211,8 @@ export default function AdminDashboardClient({
           ))}
         </dl>
 
+        <VuesEtContacts vitrines={vitrines} prestataires={prestataires} statistiques={statistiques} sources={sources} />
+
         <nav aria-label="Rubriques" className="flex gap-1.5 self-start rounded-[14px] bg-white p-1.5 shadow-[0_0_0_1px_#e4e3ee]">
           {(['logements', 'prestataires'] as Onglet[]).map(o => (
             <button
@@ -232,11 +250,12 @@ export default function AdminDashboardClient({
             <select
               id="tri-admin"
               value={tri}
-              onChange={e => setTri(e.target.value as 'recent' | 'visites')}
+              onChange={e => setTri(e.target.value as 'recent' | 'visites' | 'contacts')}
               className="min-h-[48px] w-full rounded-[14px] border-0 bg-white px-4 text-base shadow-[inset_0_0_0_1.5px_#e4e3ee] focus:shadow-[inset_0_0_0_2px_#5534e8]"
             >
               <option value="recent">Plus récents</option>
               <option value="visites">Plus visités</option>
+              <option value="contacts">Plus contactés (30 j)</option>
             </select>
           </div>
           <div className="flex flex-col gap-1.5 lg:w-[320px]">
@@ -268,8 +287,8 @@ export default function AdminDashboardClient({
         ) : (
           <ul className="flex flex-col gap-4">
             {onglet === 'logements'
-              ? (visibles as Vitrine[]).map(v => <CarteLogement key={v.id} v={v} />)
-              : (visibles as Prestataire[]).map(p => <CartePrestataire key={p.id} p={p} />)}
+              ? (visibles as Vitrine[]).map(v => <CarteLogement key={v.id} v={v} stats={statistiques[v.id]} />)
+              : (visibles as Prestataire[]).map(p => <CartePrestataire key={p.id} p={p} stats={statistiques[p.id]} />)}
           </ul>
         )}
       </main>
@@ -475,7 +494,7 @@ function Edition({ children, onAnnuler, onEnregistrer }: { children: ReactNode; 
 
 /* ───────────── Logement ───────────── */
 
-function CarteLogement({ v }: { v: Vitrine }) {
+function CarteLogement({ v, stats }: { v: Vitrine; stats: Stats[string] | undefined }) {
   const router = useRouter()
   const [edition, setEdition] = useState(false)
   const titre = v.titre?.trim() || 'Sans titre'
@@ -548,9 +567,10 @@ function CarteLogement({ v }: { v: Vitrine }) {
           ['Visite 3D', v.visite_3d_url],
           ['Chien de plus de 10 kg', v.equipements?.includes('chien_10kg') ? 'Accepté' : ''],
           ['Publiée le', date(v.created_at)],
-          ['Visites', v.nb_vues ?? 0],
+          ['Visites (ancien compteur)', v.nb_vues ?? 0],
         ]}
       />
+      {enLigne && <Statistiques stats={stats} libelleVues="Vues de l’annonce" />}
       {v.motif_refus && v.statut !== 'active' && (
         <p className="rounded-[14px] bg-[#fef3f2] px-4 py-3 text-base text-[#912018]">
           <strong className="font-semibold">Motif envoyé&nbsp;:</strong> {v.motif_refus}
@@ -677,7 +697,7 @@ function BadgePro({
 
 /* ───────────── Prestataire ───────────── */
 
-function CartePrestataire({ p }: { p: Prestataire }) {
+function CartePrestataire({ p, stats }: { p: Prestataire; stats: Stats[string] | undefined }) {
   const router = useRouter()
   const [edition, setEdition] = useState(false)
   const nom = nomPresta(p)
@@ -731,9 +751,10 @@ function CartePrestataire({ p }: { p: Prestataire }) {
           ['WhatsApp', p.whatsapp],
           ['Site', p.site_web],
           ['Inscrit le', date(p.created_at)],
-          ['Visites', p.nb_vues ?? 0],
+          ['Visites (ancien compteur)', p.nb_vues ?? 0],
         ]}
       />
+      {p.statut === 'active' && <Statistiques stats={stats} libelleVues="Visites de la fiche" />}
       {p.siret && (
         <a
           href={`https://annuaire-entreprises.data.gouv.fr/rechercher?terme=${encodeURIComponent(p.siret.replace(/\s/g, ''))}`}
@@ -827,3 +848,138 @@ function AbonnesBonsPlans() {
     </section>
   )
 }
+
+/* ───────────── Vues et contacts (tout le site) ───────────── */
+
+function VuesEtContacts({
+  vitrines,
+  prestataires,
+  statistiques,
+  sources,
+}: {
+  vitrines: Vitrine[]
+  prestataires: Prestataire[]
+  statistiques: Stats
+  sources: { source: string; vues: number }[]
+}) {
+  const [periode, setPeriode] = useState<Periode>(30)
+  const somme = (ids: string[], k: 'vues' | 'whatsapp' | 'telephone', quand: 'actuelle' | 'precedente') =>
+    ids.reduce((t, id) => t + (statistiques[id]?.[periode][quand][k] || 0), 0)
+  const idsL = vitrines.filter(v => v.statut === 'active').map(v => v.id)
+  const idsP = prestataires.filter(p => p.statut === 'active').map(p => p.id)
+  const lignes = [
+    { label: 'Vues d’annonces', ids: idsL, k: 'vues' as const },
+    { label: 'WhatsApp vers les propriétaires', ids: idsL, k: 'whatsapp' as const },
+    { label: 'Numéros de propriétaires affichés', ids: idsL, k: 'telephone' as const },
+    { label: 'Visites de fiches pro', ids: idsP, k: 'vues' as const },
+    { label: 'WhatsApp vers les pros', ids: idsP, k: 'whatsapp' as const },
+    { label: 'Numéros de pros affichés', ids: idsP, k: 'telephone' as const },
+  ]
+  const contacts = (id: string) => {
+    const a = statistiques[id]?.[periode].actuelle
+    return a ? a.whatsapp + a.telephone : 0
+  }
+  const vues = (id: string) => statistiques[id]?.[periode].actuelle.vues || 0
+  const top = [
+    ...vitrines.filter(v => v.statut === 'active').map(v => ({ id: v.id, nom: v.titre?.trim() || 'Sans titre', href: `/vitrine/${v.id}`, type: 'Logement' })),
+    ...prestataires.filter(p => p.statut === 'active').map(p => ({ id: p.id, nom: nomPresta(p), href: `/prestataires/${p.id}`, type: 'Pro' })),
+  ]
+    .filter(x => contacts(x.id) > 0)
+    .sort((a, b) => contacts(b.id) - contacts(a.id) || vues(b.id) - vues(a.id))
+    .slice(0, 8)
+  const sansRien = vitrines.filter(v => v.statut === 'active' && !vues(v.id) && !contacts(v.id))
+
+  return (
+    <section aria-labelledby="vues-contacts" className={`${carte} flex flex-col gap-5 p-4 sm:p-5`}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="vues-contacts" className="text-[20px] font-bold">
+          Vues et contacts
+        </h2>
+        <div role="group" aria-label="Période" className="flex gap-1">
+          {([7, 30, 90] as Periode[]).map(p => (
+            <button
+              key={p}
+              type="button"
+              aria-pressed={p === periode}
+              onClick={() => setPeriode(p)}
+              className={`min-h-[40px] rounded-full px-3.5 text-sm font-semibold ${p === periode ? 'bg-ink text-white' : 'bg-surface text-ink-soft hover:text-ink'}`}
+            >
+              {p} jours
+            </button>
+          ))}
+        </div>
+      </div>
+      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        {lignes.map(l => {
+          const n = somme(l.ids, l.k, 'actuelle')
+          const avant = somme(l.ids, l.k, 'precedente')
+          return (
+            <div key={l.label} className="flex flex-col-reverse gap-0.5 rounded-[14px] bg-surface p-3.5">
+              <dd className="text-sm text-ink-soft">
+                {n === avant ? 'comme avant' : `${n > avant ? '+' : '−'}${Math.abs(n - avant)} vs ${periode} j précédents`}
+              </dd>
+              <dd className="text-[24px] font-bold tabular-nums">{n}</dd>
+              <dt className="text-sm text-ink-soft">{l.label}</dt>
+            </div>
+          )
+        })}
+      </dl>
+      <div className="grid gap-5 lg:grid-cols-3">
+        <div className="flex flex-col gap-2">
+          <h3 className="text-base font-bold">Les plus contactés</h3>
+          {top.length === 0 ? (
+            <p className="text-sm text-muted">Aucun contact sur la période.</p>
+          ) : (
+            <ol className="flex flex-col gap-1.5">
+              {top.map(x => (
+                <li key={x.id} className="flex items-baseline justify-between gap-3 text-sm">
+                  <Link href={x.href} target="_blank" className="truncate text-ink underline-offset-4 hover:underline">
+                    <span className="text-muted">{x.type} · </span>
+                    {x.nom}
+                  </Link>
+                  <span className="shrink-0 tabular-nums text-ink-soft">
+                    {contacts(x.id)} contact{contacts(x.id) > 1 ? 's' : ''}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+        <div className="flex flex-col gap-2">
+          <h3 className="text-base font-bold">D’où viennent les visiteurs (30 j)</h3>
+          {sources.length === 0 ? (
+            <p className="text-sm text-muted">Pas encore de données.</p>
+          ) : (
+            <ul className="flex flex-col gap-1.5">
+              {sources.slice(0, 8).map(s => (
+                <li key={s.source} className="flex justify-between gap-3 text-sm">
+                  <span className="truncate">{s.source}</span>
+                  <span className="tabular-nums text-ink-soft">{s.vues}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="flex flex-col gap-2">
+          <h3 className="text-base font-bold">
+            Logements sans vue ni contact ({sansRien.length})
+          </h3>
+          <ul className="flex max-h-[220px] flex-col gap-1.5 overflow-y-auto">
+            {sansRien.slice(0, 40).map(v => (
+              <li key={v.id} className="truncate text-sm">
+                <Link href={`/vitrine/${v.id}`} target="_blank" className="text-ink underline-offset-4 hover:underline">
+                  {v.titre?.trim() || 'Sans titre'}
+                </Link>
+                <span className="text-muted"> · {v.ville}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p className="text-sm text-muted">
+        Chiffres anonymes comptés depuis le 1er janvier 2027, sans les robots, les versions de test ni vos propres visites. Un contact n’est pas une réservation.
+      </p>
+    </section>
+  )
+}
+
